@@ -418,6 +418,885 @@
 
         ::-webkit-scrollbar-thumb { background: #e20039; border-radius: 3px; }
 
+        /* ====================================================================
+           ARMADOR DE PRESENTACIONES EJECUTIVAS EN PDF (DECK BUILDER - 100% OFFLINE)
+           ==================================================================== */
+        .deck-header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1.5px solid #e20039;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+            color: #b91f38;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            box-shadow: 0 1px 3px rgba(226, 0, 57, 0.12);
+            white-space: nowrap;
+        }
+        .deck-header-btn:hover {
+            background: linear-gradient(135deg, #e20039 0%, #b91f38 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(226, 0, 57, 0.25);
+        }
+        html.dark .deck-header-btn {
+            background: rgba(226, 0, 57, 0.16);
+            color: #ff6b81;
+            border-color: rgba(226, 0, 57, 0.65);
+        }
+        html.dark .deck-header-btn:hover {
+            background: linear-gradient(135deg, #e20039 0%, #b91f38 100%);
+            color: #ffffff;
+        }
+        .deck-header-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 1.35rem;
+            height: 1.25rem;
+            padding: 0 0.35rem;
+            border-radius: 9999px;
+            background-color: #e20039;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .deck-header-btn:hover .deck-header-count {
+            background-color: #ffffff;
+            color: #e20039;
+        }
+
+        /* Discreet + Capture Buttons */
+        .deck-plus-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 0.55rem;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+            padding: 0;
+            user-select: none;
+        }
+        .deck-plus-btn:hover {
+            border-color: #e20039;
+            background-color: #e20039;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(226, 0, 57, 0.25);
+        }
+        html.dark .deck-plus-btn {
+            background-color: #161f33;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        html.dark .deck-plus-btn:hover {
+            border-color: #e20039;
+            background-color: #e20039;
+            color: #ffffff;
+        }
+        .deck-plus-btn.deck-captured-ok {
+            border-color: #10b981 !important;
+            background-color: #10b981 !important;
+            color: #ffffff !important;
+        }
+
+        /* KPI Card Host & Corner + Button */
+        .deck-kpi-card-host {
+            position: relative !important;
+        }
+        .deck-plus-kpi {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 21px;
+            height: 21px;
+            border-radius: 0.45rem;
+            font-size: 12px;
+            opacity: 0.72;
+            z-index: 15;
+        }
+        .deck-kpi-card-host:hover .deck-plus-kpi {
+            opacity: 1;
+        }
+
+        /* + Agregar panel KPI a presentación */
+        .deck-kpi-panel-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 0.85rem;
+            margin-bottom: -0.65rem;
+        }
+        .deck-kpi-panel-bar.deck-kpi-panel-bar-compact {
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+        }
+        .deck-add-panel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 0.55rem;
+            border: 1px dashed #cbd5e1;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #475569;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .deck-add-panel-btn:hover {
+            border-style: solid;
+            border-color: #e20039;
+            background-color: #fff1f2;
+            color: #e20039;
+        }
+        html.dark .deck-add-panel-btn {
+            background-color: rgba(22, 31, 51, 0.85);
+            border-color: #334155;
+            color: #94a3b8;
+        }
+        html.dark .deck-add-panel-btn:hover {
+            border-color: #e20039;
+            background-color: rgba(226, 0, 57, 0.18);
+            color: #ffffff;
+        }
+        .deck-add-panel-btn.deck-captured-ok {
+            border-style: solid !important;
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #059669 !important;
+        }
+        html.dark .deck-add-panel-btn.deck-captured-ok {
+            background-color: rgba(16, 185, 129, 0.2) !important;
+            color: #6ee7b7 !important;
+        }
+
+        /* Toast Feedback */
+        .deck-toast-wrap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9980;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .deck-toast-msg {
+            background: #0f172a;
+            color: #ffffff;
+            border-left: 4px solid #e20039;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+            animation: deckFadeUp 0.2s ease-out;
+        }
+        @keyframes deckFadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Right Drawer */
+        .deck-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 9900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .deck-drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .deck-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(470px, 96vw);
+            background-color: #ffffff;
+            border-left: 1px solid #e2e8f0;
+            z-index: 9910;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(102%);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18);
+        }
+        .deck-drawer.open {
+            transform: translateX(0);
+        }
+        html.dark .deck-drawer {
+            background-color: #0f172a;
+            border-left-color: #1e293b;
+            color: #f8fafc;
+        }
+        .deck-drawer-hdr {
+            padding: 16px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        html.dark .deck-drawer-hdr { border-bottom-color: #1e293b; }
+        .deck-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .deck-drawer-ftr {
+            padding: 14px 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8fafc;
+        }
+        html.dark .deck-drawer-ftr {
+            border-top-color: #1e293b;
+            background-color: #111827;
+        }
+        .deck-cfg-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            background-color: #f8fafc;
+        }
+        html.dark .deck-cfg-box {
+            border-color: #1e293b;
+            background-color: #161f33;
+        }
+        .deck-field-input, .deck-field-textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 9px;
+            font-size: 12px;
+            background-color: #ffffff;
+            color: #0f172a;
+            transition: border-color 0.15s ease;
+        }
+        .deck-field-input:focus, .deck-field-textarea:focus {
+            outline: none;
+            border-color: #e20039;
+            box-shadow: 0 0 0 2px rgba(226, 0, 57, 0.15);
+        }
+        html.dark .deck-field-input, html.dark .deck-field-textarea {
+            background-color: #0f172a;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+        .deck-item-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+        html.dark .deck-item-card {
+            background-color: #161f33;
+            border-color: #1e293b;
+        }
+        .deck-item-card.dragging {
+            opacity: 0.45;
+            border-style: dashed;
+        }
+        .deck-item-card.drag-over {
+            border-color: #e20039;
+            box-shadow: 0 0 0 2px rgba(226, 0, 57, 0.28);
+        }
+        .deck-icon-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            padding: 0;
+        }
+        .deck-icon-btn:hover:not(:disabled) {
+            border-color: #e20039;
+            color: #e20039;
+            background: #fff1f2;
+        }
+        .deck-icon-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        html.dark .deck-icon-btn {
+            background: #0f172a;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        html.dark .deck-icon-btn:hover:not(:disabled) {
+            border-color: #e20039;
+            color: #ff6b81;
+            background: rgba(226, 0, 57, 0.16);
+        }
+        .deck-thumb-frame {
+            width: 124px;
+            height: 70px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+        }
+        .deck-btn-primary {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e20039 0%, #b91f38 100%);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .deck-btn-primary:hover:not(:disabled) { opacity: 0.94; transform: translateY(-1px); }
+        .deck-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+        .deck-btn-secondary {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .deck-btn-secondary:hover:not(:disabled) { border-color: #e20039; color: #e20039; }
+        .deck-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+        html.dark .deck-btn-secondary {
+            background: #1e293b;
+            color: #f8fafc;
+            border-color: #334155;
+        }
+
+        /* Fullscreen Interactive Preview Modal */
+        .deck-preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9950;
+            background: #090d16;
+            color: #f8fafc;
+            display: none;
+            flex-direction: column;
+        }
+        .deck-preview-modal.open {
+            display: flex;
+        }
+        .deck-preview-topbar {
+            height: 54px;
+            padding: 0 20px;
+            border-bottom: 1px solid #1e293b;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .deck-preview-viewport {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 24px;
+            overflow: hidden;
+            position: relative;
+        }
+        .deck-preview-scaler {
+            width: 1122px;
+            height: 631px;
+            transform-origin: center center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .deck-preview-bottombar {
+            height: 46px;
+            padding: 0 18px;
+            border-top: 1px solid #1e293b;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            overflow-x: auto;
+            flex-shrink: 0;
+        }
+        .deck-page-dot {
+            min-width: 28px;
+            height: 26px;
+            padding: 0 7px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #161f33;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .deck-page-dot.active {
+            background: #e20039;
+            border-color: #e20039;
+            color: #ffffff;
+        }
+
+        /* ====================================================================
+           CANONICAL 16:9 SLIDE LAYOUT (1122px x 631px == 297mm x 167mm @ 96dpi)
+           Always Light Institutional Theme for crisp projection & vector PDF
+           ==================================================================== */
+        .deck-slide-page {
+            width: 1122px;
+            height: 631px;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .deck-top-accent-bar {
+            height: 5px;
+            width: 100%;
+            background: linear-gradient(90deg, #e20039 0%, #b91f38 62%, #4183ca 100%);
+            flex-shrink: 0;
+        }
+
+        /* Cover Slide (Diapositiva 1) — NO slide count badge & NO generated date */
+        .deck-cover-body {
+            flex: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #fff8f9 68%, #f8fafc 100%);
+        }
+        .deck-cover-left-ribbon {
+            width: 12px;
+            height: 100%;
+            background: linear-gradient(180deg, #e20039 0%, #b91f38 100%);
+            flex-shrink: 0;
+        }
+        .deck-cover-main {
+            flex: 1;
+            padding: 54px 72px 44px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        .deck-cover-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .deck-cover-title-block {
+            max-width: 860px;
+            margin: auto 0;
+        }
+        .deck-cover-rule {
+            width: 72px;
+            height: 5px;
+            border-radius: 3px;
+            background: #e20039;
+            margin-bottom: 22px;
+        }
+        .deck-cover-title {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -0.02em;
+            color: #0f172a !important;
+            margin: 0 0 18px 0;
+            word-break: break-word;
+        }
+        .deck-cover-subtitle {
+            font-size: 19px;
+            font-weight: 500;
+            line-height: 1.45;
+            color: #475569 !important;
+            margin: 0;
+            max-width: 780px;
+            word-break: break-word;
+        }
+        .deck-cover-bottom {
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #64748b !important;
+        }
+
+        /* Interior Slide — Logo + ONLY Title (NO subtitle, NO context/filter pills) */
+        .deck-interior-header {
+            height: 54px;
+            padding: 0 38px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+        .deck-interior-title {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0f172a !important;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .deck-interior-body {
+            flex: 1;
+            min-height: 0;
+            padding: 18px 38px 14px 38px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .deck-interior-footer {
+            height: 32px;
+            padding: 0 38px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: #64748b !important;
+            background: #fcfcfd;
+            flex-shrink: 0;
+        }
+        .deck-footer-pagenum {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-weight: 700;
+            color: #334155 !important;
+        }
+
+        /* KPI Slide Layouts (Max 4 per slide: 1x1, 1x2 expanded, or 2x2 grid) */
+        .deck-kpi-slide-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            gap: 20px;
+            width: 100%;
+            height: 100%;
+        }
+        .deck-kpi-slide-grid.kpi-layout-1 {
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr;
+        }
+        .deck-kpi-slide-grid.kpi-layout-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: 1fr;
+        }
+        .deck-kpi-slide-grid.kpi-layout-2x2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+        }
+        .deck-slide-kpi-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 26px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .deck-slide-kpi-card.is-highlighted {
+            background: #fff1f2;
+            border: 2px solid rgba(226, 0, 57, 0.45);
+        }
+        .deck-slide-kpi-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+        .deck-slide-kpi-label {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.3;
+        }
+        .kpi-layout-1 .deck-slide-kpi-label { font-size: 18px; }
+        .kpi-layout-2 .deck-slide-kpi-label { font-size: 15.5px; }
+        .deck-slide-kpi-val {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin: 10px 0;
+            word-break: break-word;
+        }
+        .kpi-layout-1 .deck-slide-kpi-val { font-size: 58px; }
+        .kpi-layout-2 .deck-slide-kpi-val { font-size: 46px; }
+        .deck-slide-kpi-sub {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            line-height: 1.35;
+        }
+        .kpi-layout-1 .deck-slide-kpi-sub { font-size: 17px; }
+        .kpi-layout-2 .deck-slide-kpi-sub { font-size: 15px; }
+        .deck-slide-kpi-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Chart Slide */
+        .deck-chart-stage {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .deck-chart-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .deck-chart-note-box {
+            font-size: 11px;
+            line-height: 1.35;
+            color: #334155 !important;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3.5px solid #6366f1;
+            border-radius: 8px;
+            padding: 6px 12px;
+            flex-shrink: 0;
+        }
+        .deck-exec-note-box {
+            font-size: 11.5px;
+            line-height: 1.38;
+            color: #0f172a !important;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-left: 4px solid #e20039;
+            border-radius: 8px;
+            padding: 7px 12px;
+            flex-shrink: 0;
+        }
+
+        /* Table Slide */
+        .deck-table-stage {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .deck-slide-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            font-size: 11px;
+            color: #0f172a !important;
+        }
+        .deck-slide-table thead th {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+            font-weight: 800 !important;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 7px 9px;
+            border-bottom: 2px solid #cbd5e1 !important;
+            line-height: 1.2;
+        }
+        .deck-slide-table tbody td {
+            padding: 5.5px 9px;
+            border-bottom: 1px solid #e2e8f0 !important;
+            color: #0f172a !important;
+            background-color: #ffffff;
+            line-height: 1.24;
+            vertical-align: middle;
+        }
+        .deck-slide-table tbody tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+        .deck-slide-table tbody tr.deck-row-highlight td {
+            background-color: #fff1f2 !important;
+            font-weight: 700;
+        }
+        .deck-slide-table tbody tr.deck-row-highlight td:first-child {
+            border-left: 3.5px solid #e20039 !important;
+        }
+        .deck-slide-table tbody tr.deck-row-total td {
+            background-color: #ffe4e6 !important;
+            color: #b91f38 !important;
+            font-weight: 800 !important;
+            border-top: 2px solid #e20039 !important;
+            border-bottom: 2px solid #e20039 !important;
+        }
+        .deck-cell-sub {
+            font-size: 9px;
+            font-weight: 400;
+            color: #64748b !important;
+            line-height: 1.2;
+            margin-top: 1px;
+        }
+
+        /* Offscreen Measurement & Print Containers */
+        #deck-measure-stage {
+            position: fixed;
+            left: -99999px;
+            top: 0;
+            width: 1046px;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+        #deck-print-root {
+            display: none;
+        }
+
+        /* Native Vector PDF @media print (16:9 exact 297mm x 167mm) */
+        @page {
+            size: 297mm 167mm;
+            margin: 0;
+        }
+        @media print {
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 297mm !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-deck > *:not(#deck-print-root) {
+                display: none !important;
+            }
+            body.printing-deck #deck-print-root {
+                display: block !important;
+                width: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body.printing-deck .deck-slide-page {
+                width: 297mm !important;
+                height: 167mm !important;
+                margin: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                overflow: hidden !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-deck .deck-slide-page:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            body.printing-deck .deck-slide-table thead {
+                display: table-header-group !important;
+            }
+            body.printing-deck .deck-slide-table tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+
     </style>
 
 </head>
@@ -502,14 +1381,10 @@
 
 
 
-                    <!-- Export Report -->
-
-                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold main-card hover:border-[#e20039] txt-secondary hover:text-[#e20039] transition-all" title="Imprimir / Exportar">
-
-                        <i class="fas fa-file-pdf text-[#e20039]"></i>
-
-                        <span>Exportar</span>
-
+                    <!-- Deck Builder: Armador de Presentaciones Ejecutivas -->
+                    <button type="button" id="btn-open-deck-drawer" onclick="openDeckDrawer()" class="deck-header-btn" title="Abrir Armador de Presentaciones Ejecutivas en PDF (16:9)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                        <span>Presentación (<span id="deck-live-count">0</span>)</span>
                     </button>
 
                 </div>
@@ -658,7 +1533,7 @@
 
                 <!-- Macro KPI Cards Grid -->
 
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-6" id="macro-kpi-grid">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-6" id="macro-kpi-grid" data-deck-kpi-grid="Producción Total del Mercado Asegurador">
 
                     <!-- Populated dynamically according to active view mode -->
 
@@ -986,7 +1861,7 @@
 
 
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6" id="matriz-kpi-grid" data-deck-kpi-grid="Matriz Estratégica — Distribución por Cuadrantes">
 
                     <div class="p-3 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20">
 
@@ -1151,6 +2026,7 @@
                     <div id="chart-strategic-matrix" class="w-full h-full min-h-[520px]"></div>
 
                 </div>
+                <div id="matriz-outliers-note" data-deck-chart-note="chart-strategic-matrix" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900/50 text-[11px] txt-secondary leading-snug"></div>
 
             </div>
 
@@ -1418,7 +2294,7 @@
 
                 <!-- 4 Tarjetas KPI Comparativas del Ejercicio -->
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800" id="evolucion-kpi-grid" data-deck-kpi-grid="Evolución Interanual de Primas">
 
                     <div class="subtle-card rounded-2xl p-4 border">
 
@@ -1693,7 +2569,7 @@
 
                 <!-- Concentration Metrics Grid -->
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6" id="rankings-kpi-grid" data-deck-kpi-grid="Indicadores de Concentración del Ranking">
 
                     <div class="subtle-card rounded-xl p-3 border">
 
@@ -2058,7 +2934,7 @@
                 </div>
 
                 <!-- 4 Dynamic Summary KPI Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="dyn-kpi-grid" data-deck-kpi-grid="Resumen Ejecutivo del Ranking Dinámico">
                     <div class="subtle-card rounded-xl p-3.5 border">
                         <p class="text-[11px] font-bold uppercase text-[#4183ca]" id="dyn-kpi-agg-title">Total / Promedio Ponderado</p>
                         <p class="text-lg font-bold font-mono txt-primary mt-1" id="dyn-kpi-agg-val">-</p>
@@ -2265,7 +3141,7 @@
 
                 <!-- Company Financial KPI Cards -->
 
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-6" id="balances-kpi-grid" data-deck-kpi-grid="Indicadores Patrimoniales y de Resultados">
 
                     <div class="subtle-card rounded-xl p-3 border">
 
@@ -2439,7 +3315,8 @@
 
                     <!-- 4 Summary KPI Badges -->
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="flex flex-col items-end">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ls-kpi-grid" data-deck-kpi-grid="Grupo Asegurador La Segunda — Primas por Unidad" data-deck-compact-bar="1">
 
                         <div class="subtle-card px-3.5 py-2.5 rounded-xl text-center border">
 
@@ -2473,6 +3350,7 @@
 
                         </div>
 
+                        </div>
                     </div>
 
                 </div>
@@ -3381,7 +4259,7 @@
                 </div>
 
                 <!-- 4 Summary KPI Cards for Inversiones -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="inv-kpi-grid">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="inv-kpi-grid" data-deck-kpi-grid="Portafolio de Inversiones y Cobertura Art. 35">
                     <div class="subtle-card rounded-xl p-3 border">
                         <p class="text-[11px] font-bold uppercase text-[#f8cc59]">Inversiones Financieras</p>
                         <p class="text-base sm:text-lg font-bold font-mono txt-primary mt-1" id="inv-kpi-tot">$ -</p>
@@ -3626,6 +4504,101 @@
 
     </footer>
 
+    <!-- ==================================================================== -->
+    <!-- ARMADOR DE PRESENTACIONES EJECUTIVAS (DRAWER, PREVIEW & PRINT ROOT)  -->
+    <!-- ==================================================================== -->
+    <div id="deck-toast-container" class="deck-toast-wrap" aria-live="polite"></div>
+
+    <div id="deck-drawer-backdrop" class="deck-drawer-backdrop" onclick="closeDeckDrawer()"></div>
+
+    <aside id="deck-drawer" class="deck-drawer" aria-label="Armador de Presentaciones Ejecutivas">
+        <div class="deck-drawer-hdr">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e20039,#b91f38);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                </div>
+                <div style="min-width:0;">
+                    <div style="font-size:14px;font-weight:800;line-height:1.2;" class="txt-primary">Armador de Presentación PDF</div>
+                    <div style="font-size:11px;" class="txt-muted" id="deck-drawer-summary">0 capturas • Formato 16:9 vectorial</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" id="btn-deck-clear-all" onclick="onDeckClearClick()" class="deck-icon-btn" style="width:auto;padding:0 9px;font-size:11px;" title="Vaciar todas las capturas">Vaciar</button>
+                <button type="button" onclick="closeDeckDrawer()" class="deck-icon-btn" title="Cerrar panel (Esc)">✕</button>
+            </div>
+        </div>
+
+        <div class="deck-drawer-body" id="deck-drawer-body">
+            <!-- Cover Settings -->
+            <div class="deck-cfg-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer;" class="txt-primary">
+                        <input type="checkbox" id="chk-deck-cover-enabled" onchange="onDeckCoverToggle(this.checked)" style="accent-color:#e20039;width:14px;height:14px;">
+                        <span>Incluir Portada Institucional (16:9)</span>
+                    </label>
+                    <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(226,0,57,0.12);color:#e20039;">Diapositiva 1</span>
+                </div>
+                <div id="deck-cover-fields" style="margin-top:10px;display:flex;flex-direction:column;gap:7px;">
+                    <div>
+                        <label for="inp-deck-cover-title" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:3px;" class="txt-muted">Título de portada:</label>
+                        <input type="text" id="inp-deck-cover-title" class="deck-field-input" oninput="onDeckCoverInput()" placeholder="Título principal de la presentación">
+                    </div>
+                    <div>
+                        <label for="inp-deck-cover-subtitle" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:3px;" class="txt-muted">Subtítulo de portada:</label>
+                        <input type="text" id="inp-deck-cover-subtitle" class="deck-field-input" oninput="onDeckCoverInput()" placeholder="Subtítulo institucional">
+                    </div>
+                </div>
+                <div style="margin-top:9px;padding-top:9px;border-top:1px solid rgba(148,163,184,0.25);">
+                    <label style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;cursor:pointer;" class="txt-secondary">
+                        <input type="checkbox" id="chk-deck-group-kpis" onchange="onDeckGroupKpisToggle(this.checked)" style="accent-color:#e20039;width:13px;height:13px;">
+                        <span>Agrupar tarjetas KPI sueltas consecutivas (máx. 4 por slide en 2×2)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Captured Items List -->
+            <div id="deck-items-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <div class="deck-drawer-ftr">
+            <button type="button" id="btn-deck-preview" onclick="openDeckPreview(0)" class="deck-btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Vista Previa</span>
+            </button>
+            <button type="button" id="btn-deck-export-pdf" onclick="exportDeckToPDF()" class="deck-btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Exportar / Generar PDF</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Fullscreen 16:9 Interactive Preview Modal -->
+    <div id="deck-preview-modal" class="deck-preview-modal" role="dialog" aria-modal="true" aria-label="Vista Previa de Presentación Ejecutiva">
+        <div class="deck-preview-topbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <span style="font-size:13px;font-weight:800;color:#ffffff;">Vista Previa Ejecutiva (16:9)</span>
+                <span id="deck-preview-counter" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#1e293b;color:#f8cc59;">Diapositiva 1 / 1</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="btn-deck-prev-slide" onclick="stepDeckPreview(-1)" class="deck-btn-secondary" style="flex:none;padding:6px 12px;background:#1e293b;color:#f8fafc;border-color:#334155;" title="Diapositiva anterior (←)">← Anterior</button>
+                <button type="button" id="btn-deck-next-slide" onclick="stepDeckPreview(1)" class="deck-btn-secondary" style="flex:none;padding:6px 12px;background:#1e293b;color:#f8fafc;border-color:#334155;" title="Diapositiva siguiente (→)">Siguiente →</button>
+                <button type="button" onclick="exportDeckToPDF()" class="deck-btn-primary" style="flex:none;padding:7px 14px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Generar PDF Vectorial</span>
+                </button>
+                <button type="button" onclick="closeDeckPreview()" class="deck-btn-secondary" style="flex:none;padding:6px 11px;background:#1e293b;color:#cbd5e1;border-color:#334155;" title="Cerrar vista previa (Esc)">✕ Esc</button>
+            </div>
+        </div>
+        <div class="deck-preview-viewport" id="deck-preview-viewport">
+            <div class="deck-preview-scaler" id="deck-preview-scaler"></div>
+        </div>
+        <div class="deck-preview-bottombar" id="deck-preview-dots"></div>
+    </div>
+
+    <!-- Offscreen Table Pagination Measurement & Vector Print Root -->
+    <div id="deck-measure-stage" aria-hidden="true"></div>
+    <div id="deck-print-root" aria-hidden="true"></div>
+
 
 
     <!-- ==================================================================== -->
@@ -3639,6 +4612,11 @@
         let currentPeriod = null;
 
         let chartInstances = {};
+
+        // Force >= 2x Retina rendering on all Chart.js canvases for crisp high-definition snapshots
+        if (window.Chart && Chart.defaults) {
+            Chart.defaults.devicePixelRatio = Math.max(window.devicePixelRatio || 1, 2);
+        }
 
         let activeMacroMode = 'productos'; // 'productos' (Subramos puros) vs 'entidades' (Por Compañía)
 
@@ -4092,6 +5070,8 @@
                 document.getElementById('cross-selling-box').classList.add('hidden');
 
             }
+
+            if (typeof syncDeckKpiGrid === 'function') syncDeckKpiGrid('macro-kpi-grid');
 
 
 
@@ -5775,6 +6755,22 @@
 
 
             Plotly.react('chart-strategic-matrix', traces, layout, config);
+
+            const outlierNoteEl = document.getElementById('matriz-outliers-note');
+            if (outlierNoteEl) {
+                const clampedCount = filtered.filter(c => {
+                    const mt = (c.margen_tecnico !== undefined) ? c.margen_tecnico : c.x;
+                    const ri = (c.roi_inversiones !== undefined) ? c.roi_inversiones : c.y;
+                    return Math.abs(mt - c.x) > 0.05 || Math.abs(ri - c.y) > 0.05;
+                }).length;
+                if (clampedCount > 0) {
+                    outlierNoteEl.innerText = `Nota metodológica (outliers): ${clampedCount} ${clampedCount === 1 ? 'entidad con valores extremos se acota' : 'entidades con valores extremos se acotan'} visualmente a los bordes de escala ([-150%, +150%] en Margen Técnico y [-60%, +120%] en Rendimiento Financiero) para preservar la lectura de los cuadrantes.`;
+                    outlierNoteEl.classList.remove('hidden');
+                } else {
+                    outlierNoteEl.innerText = '';
+                    outlierNoteEl.classList.add('hidden');
+                }
+            }
 
         }
 
@@ -9403,11 +10399,1658 @@
 
 
 
+        // ====================================================================
+        // ARMADOR DE PRESENTACIONES EJECUTIVAS EN PDF (DECK BUILDER - OFFLINE)
+        // ====================================================================
+        const DECK_STORAGE_KEY = 'tablero_v2_deck_builder_v1';
+        let deckState = {
+            cover: {
+                enabled: true,
+                title: 'Informe Ejecutivo • Mercado Asegurador Argentino',
+                subtitle: 'Análisis Técnico, Patrimonial y Posicionamiento Competitivo (Bases Contables SSN)'
+            },
+            groupLooseKpis: true,
+            items: []
+        };
+        let deckPreviewSlides = [];
+        let deckPreviewIndex = 0;
+        let deckDragSrcIndex = null;
+        let deckClearConfirmTimer = null;
+        let deckClearArmed = false;
+
+        function getDeckLogoSvg(sizePx = 30, uid = ' std') {
+            const gid = 'deckGrad_' + String(uid).replace(/[^a-zA-Z0-9_-]/g, '');
+            return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block;">
+                <defs>
+                    <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e20039"/>
+                        <stop offset="100%" stop-color="#b91f38"/>
+                    </linearGradient>
+                </defs>
+                <rect width="128" height="128" rx="28" fill="url(#${gid})"/>
+                <path d="M64 22 L96 36 V62 C96 82 82 99 64 106 C46 99 32 82 32 62 V36 Z" fill="#ffffff"/>
+                <path d="M64 30 L88 40 V60 C88 76 77 90 64 96 C51 90 40 76 40 60 V40 Z" fill="#e20039" opacity="0.13"/>
+                <path d="M52 64 L60 72 L76 54" fill="none" stroke="#e20039" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`;
+        }
+
+        function escapeDeckHtml(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showDeckToast(msg) {
+            const wrap = document.getElementById('deck-toast-container');
+            if (!wrap) return;
+            const toast = document.createElement('div');
+            toast.className = 'deck-toast-msg';
+            toast.innerHTML = `<span style="color:#3ac792;font-weight:800;">✓</span><span>${escapeDeckHtml(msg)}</span>`;
+            wrap.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 2200);
+        }
+
+        function flashDeckCaptureButton(btn, restoreHtml) {
+            if (!btn) return;
+            const prev = restoreHtml !== undefined ? restoreHtml : btn._origDeckHtml || btn.innerHTML;
+            btn._origDeckHtml = prev;
+            btn.classList.add('deck-captured-ok');
+            if (btn.classList.contains('deck-add-panel-btn')) {
+                btn.innerHTML = '<span>✓ Panel agregado a presentación</span>';
+            } else {
+                btn.innerText = '✓';
+            }
+            if (btn._deckFlashTimer) clearTimeout(btn._deckFlashTimer);
+            btn._deckFlashTimer = setTimeout(() => {
+                btn.classList.remove('deck-captured-ok');
+                btn.innerHTML = prev;
+            }, 950);
+        }
+
+        function loadDeckState() {
+            try {
+                const raw = localStorage.getItem(DECK_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        if (parsed.cover && typeof parsed.cover === 'object') {
+                            deckState.cover.enabled = parsed.cover.enabled !== false;
+                            if (typeof parsed.cover.title === 'string') deckState.cover.title = parsed.cover.title;
+                            if (typeof parsed.cover.subtitle === 'string') deckState.cover.subtitle = parsed.cover.subtitle;
+                        }
+                        if (typeof parsed.groupLooseKpis === 'boolean') {
+                            deckState.groupLooseKpis = parsed.groupLooseKpis;
+                        }
+                        if (Array.isArray(parsed.items)) {
+                            deckState.items = parsed.items;
+                        }
+                    }
+                }
+            } catch (e) {}
+            updateDeckLiveCounter();
+        }
+
+        function saveDeckState() {
+            updateDeckLiveCounter();
+            try {
+                localStorage.setItem(DECK_STORAGE_KEY, JSON.stringify(deckState));
+            } catch (err) {
+                showDeckToast('Almacenamiento local lleno: la presentación se mantiene activa en esta sesión.');
+            }
+        }
+
+        function updateDeckLiveCounter() {
+            const cntEl = document.getElementById('deck-live-count');
+            if (cntEl) cntEl.innerText = String(deckState.items.length);
+            const sumEl = document.getElementById('deck-drawer-summary');
+            if (sumEl) {
+                const slidesCnt = buildPaginatedSlides(false).length;
+                sumEl.innerText = `${deckState.items.length} ${deckState.items.length === 1 ? 'captura' : 'capturas'} • ${slidesCnt} ${slidesCnt === 1 ? 'diapositiva' : 'diapositivas'} (16:9)`;
+            }
+        }
+
+        function resolveHexFromClasses(cls, fallback = '#0f172a') {
+            const s = String(cls || '');
+            if (s.includes('#e20039') || s.includes('rose-600') || s.includes('rose-700') || s.includes('rose-500') || s.includes('#b91f38')) return '#e20039';
+            if (s.includes('#4183ca') || s.includes('blue-600') || s.includes('blue-700') || s.includes('blue-500')) return '#2563eb';
+            if (s.includes('#3ac792') || s.includes('emerald-600') || s.includes('emerald-700') || s.includes('emerald-500')) return '#059669';
+            if (s.includes('#f8cc59') || s.includes('amber-600') || s.includes('amber-700') || s.includes('amber-500')) return '#d97706';
+            if (s.includes('#ff593e') || s.includes('orange-600') || s.includes('orange-500')) return '#ea580c';
+            if (s.includes('purple-600') || s.includes('purple-500') || s.includes('purple-700')) return '#7c3aed';
+            if (s.includes('txt-muted') || s.includes('slate-400') || s.includes('slate-500')) return '#64748b';
+            return fallback;
+        }
+
+        function getActiveBalanceEntityName() {
+            const lbl = document.getElementById('label-balances-selected')?.innerText?.trim();
+            if (lbl) return lbl;
+            const code = document.getElementById('select-balance-cia')?.value || '';
+            return code === 'TOTAL_MERCADO' ? 'Total Mercado Consolidado' : code;
+        }
+
+        function resolveKpiGridTitle(gridEl) {
+            const id = gridEl.id;
+            if (id === 'macro-kpi-grid') {
+                return activeMacroMode === 'productos'
+                    ? 'Producción del Mercado Asegurador por Ramo Real'
+                    : 'Producción del Mercado Asegurador por Tipo de Compañía';
+            }
+            if (id === 'matriz-kpi-grid') {
+                const segSel = document.getElementById('select-matriz-segment');
+                const segTxt = segSel && segSel.options[segSel.selectedIndex] ? segSel.options[segSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : '';
+                return segTxt ? `Matriz Estratégica — ${segTxt}` : 'Matriz Estratégica — Distribución por Cuadrantes';
+            }
+            if (id === 'evolucion-kpi-grid') {
+                const mSel = document.getElementById('select-evolucion-metric');
+                const mTxt = mSel && mSel.options[mSel.selectedIndex] ? mSel.options[mSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : 'Total Mercado';
+                return `Evolución Interanual — ${mTxt}`;
+            }
+            if (id === 'rankings-kpi-grid') {
+                const tDisp = document.getElementById('rankings-title-display')?.innerText?.trim();
+                return tDisp ? `Concentración de Mercado — ${tDisp.replace(/^Ranking:\s*/i, '')}` : 'Indicadores de Concentración del Mercado';
+            }
+            if (id === 'dyn-kpi-grid') {
+                const cfg = DYN_RANKING_CRITERIA[dynRankingCriterion];
+                return cfg ? `Resumen Ejecutivo — ${cfg.label}` : 'Resumen Ejecutivo del Ranking Dinámico';
+            }
+            if (id === 'balances-kpi-grid') {
+                return `Indicadores Patrimoniales y Resultados — ${getActiveBalanceEntityName()}`;
+            }
+            return gridEl.getAttribute('data-deck-kpi-grid') || 'Panel de Indicadores KPI';
+        }
+
+        function extractKpiCardData(cardEl) {
+            const cardCls = String(cardEl.className || '');
+            const isHighlighted = cardCls.includes('e20039') || cardCls.includes('rose-50');
+
+            // Badge (e.g. HHI Desconcentrado)
+            let badgeText = '';
+            let badgeColor = '#059669';
+            const hhiBadge = cardEl.querySelector ? cardEl.querySelector('#rank-kpi-hhi-badge') : null;
+            if (hhiBadge && hhiBadge.innerText) {
+                badgeText = hhiBadge.innerText.trim();
+                badgeColor = resolveHexFromClasses(hhiBadge.className, '#059669');
+            }
+
+            // Collect candidate leaf/line elements ignoring buttons and hidden tooltips
+            const allNodes = cardEl.querySelectorAll ? Array.from(cardEl.querySelectorAll('p, span, div')) : [];
+            const isIgnoredNode = (el) => {
+                if (!el) return true;
+                let cur = el;
+                while (cur && cur !== cardEl) {
+                    const c = String(cur.className || '');
+                    if (c.includes('deck-plus-btn') || c.includes('deck-ui-ignore') || c.includes('pointer-events-none') || c.includes('hidden')) return true;
+                    if (cur.getAttribute && (cur.getAttribute('title') || '').includes('guía')) return true;
+                    cur = cur.parentNode;
+                }
+                return false;
+            };
+
+            // Value element: mono bold metric value
+            let valEl = null;
+            for (let i = 0; i < allNodes.length; i++) {
+                const el = allNodes[i];
+                if (isIgnoredNode(el) || el === hhiBadge) continue;
+                const c = String(el.className || '');
+                const id = String(el.id || '');
+                const hasBlockChildren = el.children && Array.from(el.children).some(ch => ['P', 'DIV'].includes(ch.tagName));
+                if (hasBlockChildren) continue;
+                if ((c.includes('font-mono') && (c.includes('font-bold') || c.includes('font-extrabold')) && !c.includes('text-[10px]') && !c.includes('text-[9px]')) ||
+                    (id.includes('-kpi-') && !id.endsWith('-title') && !id.endsWith('-sub') && !id.endsWith('-badge') && !id.endsWith('-pct-act'))) {
+                    valEl = el;
+                    break;
+                }
+            }
+
+            // Label element: uppercase title or bold header span
+            let labelEl = null;
+            for (let i = 0; i < allNodes.length; i++) {
+                const el = allNodes[i];
+                if (isIgnoredNode(el) || el === valEl || el === hhiBadge) continue;
+                const c = String(el.className || '');
+                const id = String(el.id || '');
+                const hasBlockChildren = el.children && Array.from(el.children).some(ch => ['P', 'DIV'].includes(ch.tagName));
+                if (hasBlockChildren) continue;
+                if (c.includes('uppercase') || id.endsWith('-title') || (c.includes('font-bold') && c.includes('text-xs'))) {
+                    labelEl = el;
+                    break;
+                }
+            }
+
+            // Subtext lines: any other leaf p/div with text
+            const subParts = [];
+            for (let i = 0; i < allNodes.length; i++) {
+                const el = allNodes[i];
+                if (isIgnoredNode(el) || el === valEl || el === labelEl || el === hhiBadge) continue;
+                if (labelEl && (labelEl.contains ? labelEl.contains(el) : false)) continue;
+                if (valEl && (valEl.contains ? valEl.contains(el) : false)) continue;
+                const hasChildBlocks = el.children && Array.from(el.children).some(ch => ['DIV', 'P', 'SPAN', 'BUTTON'].includes(ch.tagName));
+                if (hasChildBlocks) continue;
+                const txt = (el.innerText || '').trim();
+                if (txt && txt !== (labelEl?.innerText || '').trim() && txt !== (valEl?.innerText || '').trim() && txt !== badgeText) {
+                    if (!subParts.includes(txt)) subParts.push(txt);
+                }
+            }
+
+            const rawLabel = labelEl ? (labelEl.innerText || '').replace(/\s+/g, ' ').trim() : 'Indicador KPI';
+            const rawVal = valEl ? (valEl.innerText || '').replace(/\s+/g, ' ').trim() : '-';
+            const accentColor = resolveHexFromClasses((labelEl && labelEl.className) || cardCls, isHighlighted ? '#e20039' : '#4183ca');
+            const valCls = valEl ? String(valEl.className || '') : '';
+            const valueColor = (valCls.includes('txt-primary') && !isHighlighted)
+                ? '#0f172a'
+                : resolveHexFromClasses(valCls, isHighlighted ? '#e20039' : '#0f172a');
+
+            return {
+                label: rawLabel,
+                value: rawVal,
+                subtext: subParts.join(' • '),
+                badge: badgeText,
+                badgeColor: badgeColor,
+                accentColor: accentColor,
+                valueColor: valueColor,
+                isHighlighted: isHighlighted
+            };
+        }
+
+        function captureKpiCardSnapshot(cardEl, gridEl, triggerBtn) {
+            const kpi = extractKpiCardData(cardEl);
+            const gridTitle = gridEl ? resolveKpiGridTitle(gridEl) : 'Indicadores Clave';
+            deckState.items.push({
+                id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                type: 'kpi_card',
+                title: `${kpi.label} — ${gridTitle}`,
+                groupTitle: gridTitle,
+                note: '',
+                kpi: kpi
+            });
+            saveDeckState();
+            flashDeckCaptureButton(triggerBtn, '+');
+            showDeckToast(`KPI agregado: ${kpi.label}`);
+            if (document.getElementById('deck-drawer')?.classList.contains('open')) renderDeckDrawer();
+        }
+
+        function captureKpiPanelSnapshot(gridId, triggerBtn) {
+            const gridEl = document.getElementById(gridId);
+            if (!gridEl) return;
+            const cards = Array.from(gridEl.children || []).filter(ch => {
+                const c = String(ch.className || '');
+                return !c.includes('hidden') && !c.includes('deck-ui-ignore');
+            });
+            if (cards.length === 0) return;
+            const kpis = cards.map(c => extractKpiCardData(c));
+            const panelTitle = resolveKpiGridTitle(gridEl);
+            deckState.items.push({
+                id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                type: 'kpi_panel',
+                title: panelTitle,
+                note: '',
+                kpis: kpis
+            });
+            saveDeckState();
+            flashDeckCaptureButton(triggerBtn);
+            const slidesNeeded = Math.ceil(kpis.length / 4);
+            showDeckToast(`Panel KPI (${kpis.length} tarjetas → ${slidesNeeded} ${slidesNeeded === 1 ? 'slide' : 'slides'}) agregado`);
+            if (document.getElementById('deck-drawer')?.classList.contains('open')) renderDeckDrawer();
+        }
+
+        function syncDeckKpiGrid(gridId) {
+            const gridEl = document.getElementById(gridId);
+            if (!gridEl) return;
+
+            // 1. Ensure "+ Agregar panel KPI a presentación" bar right before gridEl
+            if (!gridEl.getAttribute('data-deck-panel-bar-ready') && gridEl.parentNode) {
+                const bar = document.createElement('div');
+                const isCompact = gridEl.getAttribute('data-deck-compact-bar') === '1';
+                bar.className = 'deck-kpi-panel-bar deck-ui-ignore' + (isCompact ? ' deck-kpi-panel-bar-compact' : '');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'deck-add-panel-btn';
+                btn.title = 'Capturar todas las tarjetas de este panel KPI en la presentación';
+                btn.innerHTML = '<span>+ Agregar panel KPI a presentación</span>';
+                btn.onclick = function(ev) {
+                    ev.stopPropagation();
+                    captureKpiPanelSnapshot(gridId, btn);
+                };
+                bar.appendChild(btn);
+                if (gridEl.parentNode.insertBefore) {
+                    gridEl.parentNode.insertBefore(bar, gridEl);
+                }
+                gridEl.setAttribute('data-deck-panel-bar-ready', '1');
+            }
+
+            // 2. Ensure discreet "+" button inside each KPI card
+            Array.from(gridEl.children || []).forEach(card => {
+                if (!card || !card.classList) return;
+                if (card.classList.contains('deck-ui-ignore')) return;
+                card.classList.add('deck-kpi-card-host');
+                if (card.querySelector && card.querySelector('.deck-plus-kpi')) return;
+
+                // Shift HHI badge slightly left so top-right "+" doesn't overlap it
+                const hhiBadge = card.querySelector ? card.querySelector('#rank-kpi-hhi-badge') : null;
+                if (hhiBadge && hhiBadge.style) hhiBadge.style.marginRight = '22px';
+
+                const plusBtn = document.createElement('button');
+                plusBtn.type = 'button';
+                plusBtn.className = 'deck-plus-btn deck-plus-kpi deck-ui-ignore';
+                plusBtn.title = 'Agregar tarjeta KPI a presentación';
+                plusBtn.innerText = '+';
+                plusBtn.onclick = function(ev) {
+                    ev.stopPropagation();
+                    captureKpiCardSnapshot(card, gridEl, plusBtn);
+                };
+                card.appendChild(plusBtn);
+            });
+        }
+
+        function findChartJsInstance(canvasEl, fallbackKey) {
+            if (window.Chart && typeof Chart.getChart === 'function') {
+                const inst = Chart.getChart(canvasEl);
+                if (inst) return inst;
+            }
+            if (fallbackKey && chartInstances[fallbackKey]) return chartInstances[fallbackKey];
+            const keys = Object.keys(chartInstances || {});
+            for (let i = 0; i < keys.length; i++) {
+                const ci = chartInstances[keys[i]];
+                if (ci && ci.canvas === canvasEl) return ci;
+            }
+            return null;
+        }
+
+        function snapshotChartCanvas2x(canvasEl, fallbackKey) {
+            if (!canvasEl || typeof canvasEl.toDataURL !== 'function') {
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z0ioAAAAASUVORK5CYII=';
+            }
+            const chart = findChartJsInstance(canvasEl, fallbackKey);
+            const isDark = document.documentElement.classList.contains('dark');
+            const savedMutations = [];
+
+            try {
+                if (chart && chart.options) {
+                    // Temporarily apply crisp light-theme colors for white slide background
+                    const scales = chart.options.scales || {};
+                    Object.keys(scales).forEach(sk => {
+                        const sc = scales[sk];
+                        if (!sc) return;
+                        if (sc.ticks) {
+                            const prevTickColor = sc.ticks.color;
+                            savedMutations.push(() => { sc.ticks.color = prevTickColor; });
+                            sc.ticks.color = '#1e293b';
+                        }
+                        if (sc.grid) {
+                            const prevGridColor = sc.grid.color;
+                            savedMutations.push(() => { sc.grid.color = prevGridColor; });
+                            if (sc.grid.display !== false) sc.grid.color = 'rgba(15, 23, 42, 0.08)';
+                        }
+                    });
+                    if (chart.options.plugins && chart.options.plugins.legend) {
+                        const leg = chart.options.plugins.legend;
+                        const prevLegDisp = leg.display;
+                        const prevLegPos = leg.position;
+                        const prevLblColor = leg.labels ? leg.labels.color : undefined;
+                        savedMutations.push(() => {
+                            leg.display = prevLegDisp;
+                            leg.position = prevLegPos;
+                            if (leg.labels) leg.labels.color = prevLblColor;
+                        });
+                        if (canvasEl.id === 'ls-chart-empresas' && leg.display === false) {
+                            leg.display = true;
+                            leg.position = 'bottom';
+                        }
+                        leg.labels = leg.labels || {};
+                        leg.labels.color = '#0f172a';
+                    }
+                    if (isDark && chart.data && Array.isArray(chart.data.datasets)) {
+                        chart.data.datasets.forEach(ds => {
+                            if (ds.borderColor === '#111726' || ds.borderColor === '#0f172a') {
+                                const prevBc = ds.borderColor;
+                                savedMutations.push(() => { ds.borderColor = prevBc; });
+                                ds.borderColor = '#ffffff';
+                            }
+                        });
+                    }
+                    if (typeof chart.update === 'function') chart.update('none');
+                }
+
+                const srcW = canvasEl.width || 1200;
+                const srcH = canvasEl.height || 600;
+                // Ensure high-definition >= 2x output canvas
+                const scaleUp = srcW < 1200 ? 2 : 1;
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = srcW * scaleUp;
+                outCanvas.height = srcH * scaleUp;
+                const ctx = outCanvas.getContext('2d');
+                if (ctx) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+                    if (scaleUp > 1 && ctx.scale) ctx.scale(scaleUp, scaleUp);
+                    ctx.drawImage(canvasEl, 0, 0);
+                }
+                return outCanvas.toDataURL ? outCanvas.toDataURL('image/png', 1.0) : canvasEl.toDataURL('image/png', 1.0);
+            } finally {
+                if (chart && savedMutations.length > 0) {
+                    for (let i = savedMutations.length - 1; i >= 0; i--) {
+                        try { savedMutations[i](); } catch (e) {}
+                    }
+                    if (typeof chart.update === 'function') chart.update('none');
+                }
+            }
+        }
+
+        async function captureChartSnapshot(cfg, triggerBtn) {
+            const el = document.getElementById(cfg.id);
+            if (!el) return;
+            const slideTitle = (typeof cfg.getTitle === 'function' ? cfg.getTitle() : cfg.title) || 'Gráfico Ejecutivo';
+
+            // Capture any visible chart/outlier note
+            let chartNote = '';
+            const noteEl = document.querySelector ? document.querySelector(`[data-deck-chart-note="${cfg.id}"]`) : null;
+            if (noteEl && !noteEl.classList.contains('hidden') && (noteEl.innerText || '').trim()) {
+                chartNote = noteEl.innerText.replace(/\s+/g, ' ').trim();
+            } else if (cfg.noteId) {
+                const extraNoteEl = document.getElementById(cfg.noteId);
+                if (extraNoteEl && !extraNoteEl.classList.contains('hidden') && (extraNoteEl.innerText || '').trim()) {
+                    chartNote = extraNoteEl.innerText.replace(/\s+/g, ' ').trim();
+                }
+            }
+
+            let imageDataUrl = '';
+            if (cfg.isPlotly) {
+                if (window.Plotly && typeof Plotly.toImage === 'function') {
+                    const isDark = document.documentElement.classList.contains('dark');
+                    try {
+                        if (isDark && typeof Plotly.relayout === 'function') {
+                            await Plotly.relayout(el, {
+                                template: 'plotly_white',
+                                paper_bgcolor: '#ffffff',
+                                plot_bgcolor: '#ffffff',
+                                'xaxis.title.font.color': '#0f172a',
+                                'yaxis.title.font.color': '#0f172a',
+                                'xaxis.tickfont.color': '#334155',
+                                'yaxis.tickfont.color': '#334155',
+                                'xaxis.gridcolor': 'rgba(15,23,42,0.08)',
+                                'yaxis.gridcolor': 'rgba(15,23,42,0.08)',
+                                'legend.font.color': '#0f172a'
+                            });
+                        }
+                        imageDataUrl = await Plotly.toImage(el, { format: 'png', width: 1600, height: 860, scale: 2 });
+                    } finally {
+                        if (isDark) renderStrategicMatrixChart();
+                    }
+                } else {
+                    imageDataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z0ioAAAAASUVORK5CYII=';
+                }
+            } else {
+                imageDataUrl = snapshotChartCanvas2x(el, cfg.chartKey);
+            }
+
+            deckState.items.push({
+                id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                type: 'chart',
+                title: slideTitle,
+                note: '',
+                chartNote: chartNote,
+                imageDataUrl: imageDataUrl
+            });
+            saveDeckState();
+            flashDeckCaptureButton(triggerBtn, '+');
+            showDeckToast(`Gráfico agregado: ${slideTitle}`);
+            if (document.getElementById('deck-drawer')?.classList.contains('open')) renderDeckDrawer();
+        }
+
+        function captureTableSnapshot(cfg, triggerBtn) {
+            const slideTitle = (typeof cfg.getTitle === 'function' ? cfg.getTitle() : cfg.title) || 'Tabla de Datos';
+
+            // Special case: Balances Ratios & Solvency Panel (#bal-ratios-panel)
+            if (cfg.isKeyValuePanel) {
+                const panel = document.getElementById(cfg.id);
+                if (!panel) return;
+                const rows = [];
+                let vppNote = '';
+                Array.from(panel.children || []).forEach(ch => {
+                    const cls = String(ch.className || '');
+                    if (cls.includes('hidden')) return;
+                    const spans = ch.querySelectorAll ? Array.from(ch.querySelectorAll('span')) : [];
+                    if (spans.length >= 2 && cls.includes('justify-between')) {
+                        rows.push({
+                            isTotal: false,
+                            isHighlight: false,
+                            cells: [
+                                { text: (spans[0].innerText || '').replace(/:$/, '').trim(), subText: '', align: 'left', mono: false, bold: true, color: '#0f172a' },
+                                { text: (spans[1].innerText || '').trim(), subText: '', align: 'right', mono: true, bold: true, color: resolveHexFromClasses(spans[1].className, '#0f172a') }
+                            ]
+                        });
+                    } else {
+                        const txt = (ch.innerText || '').replace(/\s+/g, ' ').trim();
+                        if (txt) vppNote = vppNote ? (vppNote + ' — ' + txt) : txt;
+                    }
+                });
+                if (rows.length === 0) return;
+                deckState.items.push({
+                    id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    type: 'table',
+                    title: slideTitle,
+                    note: '',
+                    tableNote: vppNote,
+                    headers: [
+                        { text: 'Indicador Contable / Solvencia SSN', align: 'left' },
+                        { text: 'Valor', align: 'right' }
+                    ],
+                    rows: rows
+                });
+                saveDeckState();
+                flashDeckCaptureButton(triggerBtn, '+');
+                showDeckToast(`Tabla agregada: ${slideTitle}`);
+                if (document.getElementById('deck-drawer')?.classList.contains('open')) renderDeckDrawer();
+                return;
+            }
+
+            const tbl = document.getElementById(cfg.id);
+            if (!tbl) return;
+
+            const rawThs = tbl.querySelectorAll ? Array.from(tbl.querySelectorAll('thead tr th')) : [];
+            const rawTrs = tbl.querySelectorAll ? Array.from(tbl.querySelectorAll('tbody tr, tfoot tr')) : [];
+            const visibleTrs = rawTrs.filter(tr => {
+                if (!tr) return false;
+                if (tr.style && tr.style.display === 'none') return false;
+                if (tr.classList && tr.classList.contains('hidden')) return false;
+                return true;
+            });
+
+            // Determine visible non-action columns
+            const keptCols = [];
+            rawThs.forEach((th, idx) => {
+                if (th.classList && th.classList.contains('hidden')) return;
+                if (window.getComputedStyle && th instanceof Element && getComputedStyle(th).display === 'none') return;
+                const hText = (th.innerText || '').replace(/\s+/g, ' ').trim();
+                const hLower = hText.toLowerCase();
+                if (['balance', 'detalle', 'acción', 'acciones'].includes(hLower)) return;
+
+                const thCls = String(th.className || '');
+                const align = thCls.includes('text-right') ? 'right' : (thCls.includes('text-center') ? 'center' : 'left');
+                keptCols.push({ idx, text: hText, align });
+            });
+
+            if (keptCols.length === 0) return;
+
+            const tblIsMono = String(tbl.className || '').includes('font-mono');
+            const rows = [];
+
+            visibleTrs.forEach(tr => {
+                const tds = tr.querySelectorAll ? Array.from(tr.querySelectorAll('td, th')) : [];
+                if (tds.length === 0) return;
+                if (tds.length === 1 && tds[0].getAttribute && tds[0].getAttribute('colspan')) return;
+
+                const trCls = String(tr.className || '');
+                const trText = (tr.innerText || '').trim();
+                const isTotal = (tr.getAttribute && tr.getAttribute('data-total-row') === '1') ||
+                    /border-[tb]-2/.test(trCls) ||
+                    /^(TOTAL|PROMEDIO PONDERADO)/i.test(trText);
+                const isHighlight = !isTotal && (/highlight-lasegunda|border-\[#e20039\]|bg-rose-50/.test(trCls));
+
+                const cells = keptCols.map(col => {
+                    const td = tds[col.idx];
+                    if (!td) return { text: '-', subText: '', align: col.align, mono: false, bold: false, color: null };
+
+                    let subText = '';
+                    let mainText = '';
+                    if (td.cloneNode) {
+                        const clone = td.cloneNode(true);
+                        if (clone.querySelectorAll) {
+                            clone.querySelectorAll('button, input, select, .deck-plus-btn, .deck-ui-ignore').forEach(n => n.remove());
+                            const subDiv = Array.from(clone.querySelectorAll('div')).find(d => String(d.className || '').includes('text-[10px]'));
+                            if (subDiv) {
+                                subText = (subDiv.innerText || '').replace(/\s+/g, ' ').trim();
+                                subDiv.remove();
+                            }
+                        }
+                        mainText = (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim();
+                    } else {
+                        mainText = (td.innerText || '').replace(/\s+/g, ' ').trim();
+                    }
+
+                    const tdCls = String(td.className || '');
+                    const align = tdCls.includes('text-right') ? 'right' : (tdCls.includes('text-center') ? 'center' : col.align);
+                    const mono = tblIsMono || tdCls.includes('font-mono');
+                    const bold = isTotal || isHighlight || tdCls.includes('font-bold') || tdCls.includes('font-extrabold') || tdCls.includes('font-semibold');
+                    const color = isTotal ? '#b91f38' : resolveHexFromClasses(tdCls, null);
+
+                    return { text: mainText, subText, align, mono, bold, color };
+                });
+
+                rows.push({ isTotal, isHighlight, cells });
+            });
+
+            let tableNote = '';
+            if (cfg.noteId) {
+                const nEl = document.getElementById(cfg.noteId);
+                if (nEl && !nEl.classList.contains('hidden') && (nEl.innerText || '').trim()) {
+                    tableNote = nEl.innerText.replace(/\s+/g, ' ').trim();
+                }
+            }
+
+            deckState.items.push({
+                id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                type: 'table',
+                title: slideTitle,
+                note: '',
+                tableNote: tableNote,
+                headers: keptCols.map(c => ({ text: c.text, align: c.align })),
+                rows: rows
+            });
+            saveDeckState();
+            flashDeckCaptureButton(triggerBtn, '+');
+            showDeckToast(`Tabla (${rows.length} filas) agregada: ${slideTitle}`);
+            if (document.getElementById('deck-drawer')?.classList.contains('open')) renderDeckDrawer();
+        }
+
+        function attachPlusBtnNearExportOrHeading(targetId, onCaptureClick, tooltipText) {
+            const el = document.getElementById(targetId);
+            if (!el || el.getAttribute('data-deck-btn-ready') === '1') return;
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.className = 'deck-plus-btn deck-ui-ignore';
+            plusBtn.title = tooltipText;
+            plusBtn.innerText = '+';
+            plusBtn.onclick = function(ev) {
+                ev.stopPropagation();
+                onCaptureClick(plusBtn);
+            };
+
+            // Walk up to card container (.main-card or .subtle-card)
+            let card = el.parentNode;
+            while (card && card !== document.body) {
+                const c = String(card.className || '');
+                if (c.includes('main-card') || c.includes('subtle-card')) break;
+                card = card.parentNode;
+            }
+            if (!card || !card.querySelector) return;
+
+            // Prefer placing right next to existing PNG / CSV export button in the same card
+            const allBtns = card.querySelectorAll ? Array.from(card.querySelectorAll('button')) : [];
+            const exportBtn = allBtns.find(b => {
+                const oc = (b.getAttribute && b.getAttribute('onclick')) || '';
+                return oc.includes(`'${targetId}'`) && (oc.includes('exportChartToPNG') || oc.includes('exportPlotlyToPNG') || oc.includes('exportTableToCSV'));
+            });
+
+            if (exportBtn && exportBtn.parentNode) {
+                const parent = exportBtn.parentNode;
+                const pCls = String(parent.className || '');
+                if (pCls.includes('justify-between')) {
+                    // Wrap exportBtn + plusBtn together on the right side so justify-between stays 2-item!
+                    const grp = document.createElement('div');
+                    grp.className = 'deck-ui-ignore';
+                    grp.style.cssText = 'display:inline-flex;align-items:center;gap:6px;flex-shrink:0;';
+                    parent.insertBefore(grp, exportBtn);
+                    grp.appendChild(exportBtn);
+                    grp.appendChild(plusBtn);
+                } else {
+                    if (exportBtn.nextSibling) parent.insertBefore(plusBtn, exportBtn.nextSibling);
+                    else parent.appendChild(plusBtn);
+                }
+                el.setAttribute('data-deck-btn-ready', '1');
+                return;
+            }
+
+            // Fallback A: #chart-evolucion-comparative has #badge-evolucion-mode on right of header
+            if (targetId === 'chart-evolucion-comparative') {
+                const badge = document.getElementById('badge-evolucion-mode');
+                if (badge && badge.parentNode) {
+                    const grp = document.createElement('div');
+                    grp.className = 'deck-ui-ignore';
+                    grp.style.cssText = 'display:inline-flex;align-items:center;gap:8px;flex-shrink:0;';
+                    badge.parentNode.insertBefore(grp, badge);
+                    grp.appendChild(badge);
+                    grp.appendChild(plusBtn);
+                    el.setAttribute('data-deck-btn-ready', '1');
+                    return;
+                }
+            }
+
+            // Fallback B: Wrap card's h3/h4 heading into a clean full-width flex row with plusBtn on the right
+            const heading = card.querySelector('h3, h4');
+            if (heading && heading.parentNode) {
+                const hdrWrap = document.createElement('div');
+                hdrWrap.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;';
+                heading.style.marginBottom = '0';
+                heading.parentNode.insertBefore(hdrWrap, heading);
+                hdrWrap.appendChild(heading);
+                hdrWrap.appendChild(plusBtn);
+                el.setAttribute('data-deck-btn-ready', '1');
+            }
+        }
+
+        const DECK_CHART_TARGETS = [
+            {
+                id: 'chart-primas-doughnut',
+                chartKey: 'primas-doughnut',
+                getTitle: () => (document.getElementById('doughnut-title')?.innerText || 'Distribución de Primas del Mercado').trim()
+            },
+            {
+                id: 'chart-strategic-matrix',
+                isPlotly: true,
+                getTitle: () => {
+                    const segSel = document.getElementById('select-matriz-segment');
+                    const segTxt = segSel && segSel.options[segSel.selectedIndex] ? segSel.options[segSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : '';
+                    return segTxt ? `Mapa de Posicionamiento Competitivo — ${segTxt}` : 'Mapa de Posicionamiento Competitivo';
+                }
+            },
+            {
+                id: 'chart-evolucion-comparative',
+                chartKey: 'evolucion-comparative',
+                getTitle: () => {
+                    const mSel = document.getElementById('select-evolucion-metric');
+                    const mTxt = mSel && mSel.options[mSel.selectedIndex] ? mSel.options[mSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : 'Total Mercado';
+                    return `Curva de Producción Trimestral Acumulada — ${mTxt}`;
+                }
+            },
+            {
+                id: 'chart-ranking-bar',
+                chartKey: 'ranking-bar',
+                getTitle: () => {
+                    const catTitle = (document.getElementById('rankings-title-display')?.innerText || '').replace(/^Ranking:\s*/i, '').trim();
+                    return catTitle ? `Top 10 Entidades Líderes — ${catTitle}` : 'Top 10 Entidades Líderes en Primas';
+                }
+            },
+            {
+                id: 'chart-dyn-ranking',
+                chartKey: 'dyn-ranking',
+                getTitle: () => (document.getElementById('chart-dyn-ranking-title')?.innerText || 'Ranking Dinámico Top 15').trim()
+            },
+            {
+                id: 'ls-chart-empresas',
+                chartKey: 'ls-empresas',
+                getTitle: () => 'Grupo La Segunda — Distribución de Primas por Razón Social'
+            },
+            {
+                id: 'sp-chart-personas',
+                chartKey: 'sp-ratios-personas',
+                getTitle: () => 'Seguros de Personas — Comparativo de Ratios Técnicos (%)'
+            },
+            {
+                id: 'chart-sp-primas-ramos',
+                chartKey: 'sp-primas-ramos',
+                noteId: 'sp-primas-total-badge',
+                getTitle: () => 'Seguros de Personas — Top Aseguradoras en Ramos Seleccionados'
+            },
+            {
+                id: 'chart-sr-compromisos',
+                chartKey: 'sr-compromisos',
+                getTitle: () => 'Seguros de Retiro — Top Aseguradoras por Compromisos Técnicos'
+            },
+            {
+                id: 'chart-sr-primas',
+                chartKey: 'sr-primas',
+                noteId: 'sr-primas-mix-badge',
+                getTitle: () => 'Seguros de Retiro — Ranking de Primas Emitidas'
+            },
+            {
+                id: 'chart-sr-asegurados',
+                chartKey: 'sr-asegurados',
+                getTitle: () => 'Seguros de Retiro — Top Aseguradoras por Cantidad de Asegurados'
+            },
+            {
+                id: 'sp-chart-retiro',
+                chartKey: 'sp-ratios-retiro',
+                getTitle: () => 'Seguros de Retiro — Comparativo de Indicadores de Gestión (%)'
+            },
+            {
+                id: 'chart-inv-doughnut',
+                chartKey: 'inv-doughnut',
+                getTitle: () => 'Portafolio Art. 35 SSN — Distribución por Instrumento Financiero'
+            }
+        ];
+
+        const DECK_TABLE_TARGETS = [
+            {
+                id: 'tbl-subramos',
+                getTitle: () => (document.getElementById('subramos-count-title')?.innerText || 'Desglose Detallado por Subramos SSN').trim()
+            },
+            {
+                id: 'tbl-matriz',
+                getTitle: () => {
+                    const segSel = document.getElementById('select-matriz-segment');
+                    const segTxt = segSel && segSel.options[segSel.selectedIndex] ? segSel.options[segSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : '';
+                    return segTxt ? `Posiciones Estratégicas — ${segTxt}` : 'Tabla de Posiciones Estratégicas';
+                }
+            },
+            {
+                id: 'tbl-evolucion',
+                getTitle: () => {
+                    const mSel = document.getElementById('select-evolucion-metric');
+                    const mTxt = mSel && mSel.options[mSel.selectedIndex] ? mSel.options[mSel.selectedIndex].text.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/, '').trim() : 'Total Mercado';
+                    return `Desempeño Trimestral e Interanual — ${mTxt}`;
+                }
+            },
+            {
+                id: 'tbl-rankings',
+                getTitle: () => (document.getElementById('rankings-title-display')?.innerText || 'Ranking de Primas Emitidas').trim()
+            },
+            {
+                id: 'tbl-dyn-ranking',
+                getTitle: () => (document.getElementById('tbl-dyn-ranking-title')?.innerText || 'Ranking Dinámico Contable').trim()
+            },
+            {
+                id: 'bal-ratios-panel',
+                isKeyValuePanel: true,
+                getTitle: () => `Ratios y Solvencia SSN — ${getActiveBalanceEntityName()}`
+            },
+            {
+                id: 'tbl-bal-subramos',
+                getTitle: () => `Cartera de Subramos — ${getActiveBalanceEntityName()}`
+            },
+            {
+                id: 'ls-table-empresas',
+                noteId: 'ls-vpp-note',
+                getTitle: () => 'Grupo La Segunda — Composición, Resultados y Patrimonio (VPP)'
+            },
+            {
+                id: 'ls-table-patrimoniales',
+                getTitle: () => 'Grupo La Segunda — Seguros Patrimoniales y Riesgos del Trabajo'
+            },
+            {
+                id: 'ls-table-personas',
+                getTitle: () => 'Grupo La Segunda — Seguros de Personas y Retiro'
+            },
+            {
+                id: 'tbl-sp-personas',
+                getTitle: () => 'Seguros de Personas — Indicadores Contables y Técnicos'
+            },
+            {
+                id: 'tbl-personas-sim',
+                noteId: 'sp-primas-total-badge',
+                getTitle: () => 'Seguros de Personas — Ranking por Ramos Seleccionados'
+            },
+            {
+                id: 'tbl-sr-compromisos',
+                getTitle: () => 'Seguros de Retiro — Reservas Matemáticas y Compromisos Técnicos'
+            },
+            {
+                id: 'tbl-sr-primas',
+                noteId: 'sr-primas-mix-badge',
+                getTitle: () => 'Seguros de Retiro — Ranking de Primas Emitidas'
+            },
+            {
+                id: 'tbl-sr-asegurados',
+                getTitle: () => 'Seguros de Retiro — Población de Asegurados y Rentistas'
+            },
+            {
+                id: 'tbl-sp-retiro',
+                getTitle: () => 'Seguros de Retiro — Indicadores de Gestión y Solvencia'
+            },
+            {
+                id: 'tbl-inv',
+                getTitle: () => 'Inversiones SSN — Instrumentos Financieros en Cartera'
+            },
+            {
+                id: 'tbl-comparator',
+                getTitle: () => {
+                    const a = document.getElementById('comp-th-a')?.innerText?.trim() || 'Entidad A';
+                    const b = document.getElementById('comp-th-b')?.innerText?.trim() || 'Entidad B';
+                    return `Comparativa Directa: ${a} vs. ${b}`;
+                }
+            }
+        ];
+
+        const DECK_KPI_GRID_IDS = [
+            'macro-kpi-grid',
+            'matriz-kpi-grid',
+            'evolucion-kpi-grid',
+            'rankings-kpi-grid',
+            'dyn-kpi-grid',
+            'balances-kpi-grid',
+            'ls-kpi-grid',
+            'inv-kpi-grid'
+        ];
+
+        function initDeckCaptureControls() {
+            DECK_KPI_GRID_IDS.forEach(gid => syncDeckKpiGrid(gid));
+            DECK_CHART_TARGETS.forEach(cfg => {
+                attachPlusBtnNearExportOrHeading(cfg.id, (btn) => captureChartSnapshot(cfg, btn), 'Agregar gráfico a presentación');
+            });
+            DECK_TABLE_TARGETS.forEach(cfg => {
+                attachPlusBtnNearExportOrHeading(cfg.id, (btn) => captureTableSnapshot(cfg, btn), 'Agregar tabla visible a presentación');
+            });
+        }
+
+        // --------------------------------------------------------------------
+        // SLIDE PAGINATION ENGINE (16:9: COVER, MAX-4 KPIs 2x2/1x2, TABLES)
+        // --------------------------------------------------------------------
+        function buildTableTheadHtml(headers) {
+            return `<thead><tr>${headers.map(h => `<th style="text-align:${h.align || 'left'};">${escapeDeckHtml(h.text)}</th>`).join('')}</tr></thead>`;
+        }
+
+        function buildTableRowHtml(r) {
+            const cls = r.isTotal ? 'deck-row-total' : (r.isHighlight ? 'deck-row-highlight' : '');
+            const tds = r.cells.map(c => {
+                const st = [
+                    `text-align:${c.align || 'left'}`,
+                    c.mono ? "font-family:'JetBrains Mono',ui-monospace,monospace" : '',
+                    c.bold ? 'font-weight:700' : '',
+                    (!r.isTotal && c.color) ? `color:${c.color} !important` : ''
+                ].filter(Boolean).join(';');
+                const subHtml = c.subText ? `<div class="deck-cell-sub">${escapeDeckHtml(c.subText)}</div>` : '';
+                return `<td style="${st}">${escapeDeckHtml(c.text)}${subHtml}</td>`;
+            }).join('');
+            return `<tr class="${cls}">${tds}</tr>`;
+        }
+
+        function paginateTableItem(item, measureInDom = true) {
+            const rows = item.rows || [];
+            const headers = item.headers || [];
+            if (rows.length === 0) {
+                return [{ title: item.title, headers, rows: [], note: item.note || '', tableNote: item.tableNote || '' }];
+            }
+
+            // Interior body usable height is ~508px (631 - 5 - 54 - 32 - 32)
+            const BODY_USABLE_PX = 498;
+            const hasExecNote = Boolean((item.note || '').trim());
+            const hasTblNote = Boolean((item.tableNote || '').trim());
+
+            let theadH = 34;
+            let rowHeights = null;
+            const stage = measureInDom ? document.getElementById('deck-measure-stage') : null;
+
+            if (stage && stage.getBoundingClientRect) {
+                stage.innerHTML = `<div class="deck-table-stage"><table class="deck-slide-table">${buildTableTheadHtml(headers)}<tbody>${rows.map(buildTableRowHtml).join('')}</tbody></table></div>`;
+                const thEl = stage.querySelector ? stage.querySelector('thead') : null;
+                const trEls = stage.querySelectorAll ? Array.from(stage.querySelectorAll('tbody tr')) : [];
+                const mThead = thEl && thEl.getBoundingClientRect ? thEl.getBoundingClientRect().height : 0;
+                if (mThead > 0 && trEls.length === rows.length) {
+                    theadH = mThead;
+                    rowHeights = trEls.map(el => Math.max(24, el.getBoundingClientRect().height));
+                }
+                stage.innerHTML = '';
+            }
+
+            if (!rowHeights) {
+                rowHeights = rows.map(r => {
+                    let h = 28;
+                    if (r.cells.some(c => c.subText)) h += 16;
+                    if (r.cells.some(c => (c.text || '').length > 52)) h += 12;
+                    return h;
+                });
+            }
+
+            const pages = [];
+            let idx = 0;
+            while (idx < rows.length) {
+                const isFirstPage = pages.length === 0;
+                // Reserve height for executive note on first page, and reserve modest buffer if last page may show tableNote
+                const noteReserve = (isFirstPage && hasExecNote ? 52 : 0) + (hasTblNote ? 42 : 0);
+                const maxRowsBudget = Math.max(120, BODY_USABLE_PX - noteReserve - theadH - 8);
+
+                const pageRows = [];
+                let accH = 0;
+                while (idx < rows.length) {
+                    const rh = rowHeights[idx];
+                    if (pageRows.length > 0 && (accH + rh) > maxRowsBudget) break;
+                    pageRows.push(rows[idx]);
+                    accH += rh;
+                    idx++;
+                }
+                pages.push(pageRows);
+            }
+
+            return pages.map((pRows, pIdx) => ({
+                title: pages.length > 1 ? `${item.title} (${pIdx + 1}/${pages.length})` : item.title,
+                headers: headers,
+                rows: pRows,
+                note: pIdx === 0 ? (item.note || '') : '',
+                tableNote: pIdx === pages.length - 1 ? (item.tableNote || '') : ''
+            }));
+        }
+
+        function chunkKpisMax4(kpis, baseTitle, baseNote) {
+            const chunks = [];
+            for (let i = 0; i < kpis.length; i += 4) {
+                chunks.push(kpis.slice(i, i + 4));
+            }
+            return chunks.map((chunk, cIdx) => ({
+                kind: 'kpi',
+                title: chunks.length > 1 ? `${baseTitle} (${cIdx + 1}/${chunks.length})` : baseTitle,
+                kpis: chunk,
+                note: cIdx === 0 ? (baseNote || '') : ''
+            }));
+        }
+
+        function buildPaginatedSlides(measureInDom = true) {
+            const slides = [];
+
+            // 1. Optional Cover Slide (Diapositiva 1)
+            if (deckState.cover && deckState.cover.enabled) {
+                slides.push({
+                    kind: 'cover',
+                    title: (deckState.cover.title || '').trim() || 'Informe Ejecutivo • Mercado Asegurador Argentino',
+                    subtitle: (deckState.cover.subtitle || '').trim()
+                });
+            }
+
+            // 2. Interior Slides
+            const items = deckState.items || [];
+            let i = 0;
+            while (i < items.length) {
+                const it = items[i];
+                if (!it) { i++; continue; }
+
+                if (it.type === 'kpi_card') {
+                    if (deckState.groupLooseKpis !== false) {
+                        // Group consecutive loose KPI cards up to 4 per slide
+                        const runItems = [it];
+                        let j = i + 1;
+                        while (j < items.length && items[j] && items[j].type === 'kpi_card') {
+                            runItems.push(items[j]);
+                            j++;
+                        }
+                        const combinedKpis = runItems.map(x => x.kpi).filter(Boolean);
+                        const mergedNotes = runItems.map(x => (x.note || '').trim()).filter(Boolean).join(' • ');
+                        let grpTitle = runItems[0].title || 'Indicadores Clave';
+                        if (runItems.length > 1) {
+                            const sameSec = runItems.every(x => x.groupTitle && x.groupTitle === runItems[0].groupTitle);
+                            const defaultAutoTitle = `${runItems[0].kpi?.label || ''} — ${runItems[0].groupTitle || ''}`;
+                            if (runItems[0].title === defaultAutoTitle) {
+                                grpTitle = sameSec ? runItems[0].groupTitle : 'Indicadores Clave Seleccionados';
+                            }
+                        }
+                        chunkKpisMax4(combinedKpis, grpTitle, mergedNotes).forEach(s => slides.push(s));
+                        i = j;
+                        continue;
+                    } else {
+                        slides.push({
+                            kind: 'kpi',
+                            title: it.title || (it.kpi && it.kpi.label) || 'Indicador KPI',
+                            kpis: [it.kpi],
+                            note: it.note || ''
+                        });
+                        i++;
+                        continue;
+                    }
+                }
+
+                if (it.type === 'kpi_panel') {
+                    const kpis = Array.isArray(it.kpis) ? it.kpis : [];
+                    if (kpis.length > 0) {
+                        chunkKpisMax4(kpis, it.title || 'Panel de Indicadores KPI', it.note || '').forEach(s => slides.push(s));
+                    }
+                    i++;
+                    continue;
+                }
+
+                if (it.type === 'chart') {
+                    slides.push({
+                        kind: 'chart',
+                        title: it.title || 'Gráfico Ejecutivo',
+                        imageDataUrl: it.imageDataUrl || '',
+                        chartNote: it.chartNote || '',
+                        note: it.note || ''
+                    });
+                    i++;
+                    continue;
+                }
+
+                if (it.type === 'table') {
+                    paginateTableItem(it, measureInDom).forEach(tp => {
+                        slides.push({
+                            kind: 'table',
+                            title: tp.title,
+                            headers: tp.headers,
+                            rows: tp.rows,
+                            tableNote: tp.tableNote,
+                            note: tp.note
+                        });
+                    });
+                    i++;
+                    continue;
+                }
+
+                i++;
+            }
+
+            const total = slides.length;
+            slides.forEach((s, idx) => {
+                s.slideNumber = idx + 1;
+                s.totalSlides = total;
+            });
+            return slides;
+        }
+
+        function renderSingleSlideHtml(slide, uidPrefix = 'sl') {
+            const uid = `${uidPrefix}_${slide.slideNumber}`;
+
+            // COVER SLIDE (Diapositiva 1): Logo + Title + Subtitle ONLY (NO slide count card, NO "Generado: ..." date!)
+            if (slide.kind === 'cover') {
+                return `
+                    <div class="deck-slide-page deck-slide-cover">
+                        <div class="deck-top-accent-bar"></div>
+                        <div class="deck-cover-body">
+                            <div class="deck-cover-left-ribbon"></div>
+                            <svg width="460" height="626" viewBox="0 0 460 626" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:0;top:0;height:100%;pointer-events:none;z-index:1;">
+                                <circle cx="420" cy="110" r="240" fill="#e20039" fill-opacity="0.045"/>
+                                <circle cx="450" cy="520" r="290" fill="#4183ca" fill-opacity="0.045"/>
+                                <path d="M260 0 L460 0 L460 626 L140 626 Z" fill="#e20039" fill-opacity="0.022"/>
+                            </svg>
+                            <div class="deck-cover-main">
+                                <div class="deck-cover-brand-row">
+                                    ${getDeckLogoSvg(54, uid)}
+                                    <div>
+                                        <div style="font-size:18px;font-weight:800;color:#0f172a;letter-spacing:-0.01em;">Tablero de Seguros <span style="color:#e20039;font-family:'JetBrains Mono',monospace;font-size:14px;">v2</span></div>
+                                        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;margin-top:2px;">Superintendencia de Seguros de la Nación • Motor Contable Oficial</div>
+                                    </div>
+                                </div>
+                                <div class="deck-cover-title-block">
+                                    <div class="deck-cover-rule"></div>
+                                    <h1 class="deck-cover-title">${escapeDeckHtml(slide.title)}</h1>
+                                    ${slide.subtitle ? `<p class="deck-cover-subtitle">${escapeDeckHtml(slide.subtitle)}</p>` : ''}
+                                </div>
+                                <div class="deck-cover-bottom">
+                                    <span>Mercado Asegurador Argentino • Bases Contables Oficiales SINENSUP (SSN)</span>
+                                    <span style="color:#e20039;font-weight:800;letter-spacing:0.04em;">PRESENTACIÓN EJECUTIVA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // INTERIOR SLIDES: Header with Logo + ONLY Title (NO subtitle, NO context/filter pills!)
+            let bodyInner = '';
+            if (slide.kind === 'kpi') {
+                const kpis = slide.kpis || [];
+                const layoutCls = kpis.length === 1 ? 'kpi-layout-1' : (kpis.length === 2 ? 'kpi-layout-2' : 'kpi-layout-2x2');
+                const cardsHtml = kpis.map(k => {
+                    const acc = k.accentColor || '#e20039';
+                    const valCol = k.valueColor || '#0f172a';
+                    const badgeHtml = k.badge
+                        ? `<span class="deck-slide-kpi-badge" style="background:${acc}18;color:${k.badgeColor || acc};border:1px solid ${acc}40;">${escapeDeckHtml(k.badge)}</span>`
+                        : '';
+                    return `
+                        <div class="deck-slide-kpi-card ${k.isHighlighted ? 'is-highlighted' : ''}">
+                            <div class="deck-slide-kpi-bar" style="background:${acc};"></div>
+                            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                                <div class="deck-slide-kpi-label" style="color:${acc};">${escapeDeckHtml(k.label)}</div>
+                                ${badgeHtml}
+                            </div>
+                            <div class="deck-slide-kpi-val" style="color:${valCol};">${escapeDeckHtml(k.value)}</div>
+                            <div class="deck-slide-kpi-sub">${escapeDeckHtml(k.subtext || 'Indicador Contable Oficial SSN')}</div>
+                        </div>
+                    `;
+                }).join('');
+                bodyInner = `
+                    <div class="deck-kpi-slide-grid ${layoutCls}">${cardsHtml}</div>
+                    ${slide.note ? `<div class="deck-exec-note-box"><strong>Conclusión:</strong> ${escapeDeckHtml(slide.note)}</div>` : ''}
+                `;
+            } else if (slide.kind === 'chart') {
+                bodyInner = `
+                    <div class="deck-chart-stage">
+                        <img src="${slide.imageDataUrl}" alt="${escapeDeckHtml(slide.title)}">
+                    </div>
+                    ${slide.chartNote ? `<div class="deck-chart-note-box">${escapeDeckHtml(slide.chartNote)}</div>` : ''}
+                    ${slide.note ? `<div class="deck-exec-note-box"><strong>Conclusión:</strong> ${escapeDeckHtml(slide.note)}</div>` : ''}
+                `;
+            } else if (slide.kind === 'table') {
+                bodyInner = `
+                    <div class="deck-table-stage">
+                        <table class="deck-slide-table">
+                            ${buildTableTheadHtml(slide.headers || [])}
+                            <tbody>${(slide.rows || []).map(buildTableRowHtml).join('')}</tbody>
+                        </table>
+                    </div>
+                    ${slide.tableNote ? `<div class="deck-chart-note-box">${escapeDeckHtml(slide.tableNote)}</div>` : ''}
+                    ${slide.note ? `<div class="deck-exec-note-box"><strong>Conclusión:</strong> ${escapeDeckHtml(slide.note)}</div>` : ''}
+                `;
+            }
+
+            return `
+                <div class="deck-slide-page deck-slide-interior">
+                    <div class="deck-top-accent-bar"></div>
+                    <header class="deck-interior-header">
+                        ${getDeckLogoSvg(28, uid)}
+                        <h2 class="deck-interior-title">${escapeDeckHtml(slide.title)}</h2>
+                    </header>
+                    <div class="deck-interior-body">
+                        ${bodyInner}
+                    </div>
+                    <footer class="deck-interior-footer">
+                        <span>Fuente: Superintendencia de Seguros de la Nación (SINENSUP) • Tablero de Seguros v2</span>
+                        <span class="deck-footer-pagenum">Diapositiva ${slide.slideNumber} / ${slide.totalSlides}</span>
+                    </footer>
+                </div>
+            `;
+        }
+
+        // --------------------------------------------------------------------
+        // RIGHT DRAWER UI (VISUAL THUMBNAILS, EDITABLE TITLES/NOTES, DND)
+        // --------------------------------------------------------------------
+        function buildDrawerThumbnailHtml(it) {
+            if (it.type === 'chart') {
+                return `<div class="deck-thumb-frame"><img src="${it.imageDataUrl}" alt="Miniatura gráfico" style="width:100%;height:100%;object-fit:contain;background:#fff;"></div>`;
+            }
+            if (it.type === 'kpi_card' || it.type === 'kpi_panel') {
+                const kList = it.type === 'kpi_panel' ? (it.kpis || []) : [it.kpi];
+                const sample = kList.slice(0, 4);
+                const cols = sample.length <= 1 ? '1fr' : '1fr 1fr';
+                const miniCards = sample.map(k => `
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:2px solid ${k?.accentColor || '#e20039'};border-radius:3px;padding:2px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;">
+                        <div style="font-size:5.5px;font-weight:700;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeDeckHtml(k?.label || '')}</div>
+                        <div style="font-size:7.5px;font-weight:800;font-family:'JetBrains Mono',monospace;color:${k?.valueColor || '#0f172a'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeDeckHtml(k?.value || '')}</div>
+                    </div>
+                `).join('');
+                const badgeCnt = kList.length > 4 ? `<span style="position:absolute;bottom:2px;right:3px;background:#e20039;color:#fff;font-size:7px;font-weight:800;padding:0 4px;border-radius:4px;">${kList.length} KPIs</span>` : '';
+                return `<div class="deck-thumb-frame" style="padding:4px;display:grid;grid-template-columns:${cols};gap:3px;align-content:stretch;">${miniCards}${badgeCnt}</div>`;
+            }
+            if (it.type === 'table') {
+                const hdrs = (it.headers || []).slice(0, 3);
+                const sampleRows = (it.rows || []).slice(0, 3);
+                const ths = hdrs.map(h => `<th style="font-size:5px;padding:1.5px 2px;background:#f1f5f9;border-bottom:1px solid #cbd5e1;text-align:${h.align};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36px;">${escapeDeckHtml(h.text)}</th>`).join('');
+                const trs = sampleRows.map(r => `<tr>${r.cells.slice(0, 3).map(c => `<td style="font-size:5px;padding:1.5px 2px;border-bottom:1px solid #f1f5f9;text-align:${c.align};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36px;">${escapeDeckHtml(c.text)}</td>`).join('')}</tr>`).join('');
+                return `
+                    <div class="deck-thumb-frame" style="padding:3px;align-items:flex-start;">
+                        <table style="width:100%;border-collapse:collapse;table-layout:fixed;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+                        <span style="position:absolute;bottom:2px;right:3px;background:#0f172a;color:#fff;font-size:7px;font-weight:700;padding:0 4px;border-radius:4px;">${(it.rows || []).length} filas</span>
+                    </div>
+                `;
+            }
+            return `<div class="deck-thumb-frame"></div>`;
+        }
+
+        function openDeckDrawer() {
+            renderDeckDrawer();
+            document.getElementById('deck-drawer-backdrop')?.classList.add('open');
+            document.getElementById('deck-drawer')?.classList.add('open');
+        }
+
+        function closeDeckDrawer() {
+            document.getElementById('deck-drawer-backdrop')?.classList.remove('open');
+            document.getElementById('deck-drawer')?.classList.remove('open');
+        }
+
+        function onDeckCoverToggle(checked) {
+            deckState.cover.enabled = Boolean(checked);
+            const fields = document.getElementById('deck-cover-fields');
+            if (fields) fields.style.display = checked ? 'flex' : 'none';
+            saveDeckState();
+        }
+
+        function onDeckCoverInput() {
+            const tEl = document.getElementById('inp-deck-cover-title');
+            const sEl = document.getElementById('inp-deck-cover-subtitle');
+            if (tEl) deckState.cover.title = tEl.value;
+            if (sEl) deckState.cover.subtitle = sEl.value;
+            saveDeckState();
+        }
+
+        function onDeckGroupKpisToggle(checked) {
+            deckState.groupLooseKpis = Boolean(checked);
+            saveDeckState();
+            renderDeckDrawer();
+        }
+
+        function onDeckClearClick() {
+            const btn = document.getElementById('btn-deck-clear-all');
+            if (deckState.items.length === 0) return;
+            if (!deckClearArmed) {
+                deckClearArmed = true;
+                if (btn) {
+                    btn.innerText = '¿Confirmar?';
+                    btn.style.borderColor = '#e20039';
+                    btn.style.color = '#e20039';
+                }
+                if (deckClearConfirmTimer) clearTimeout(deckClearConfirmTimer);
+                deckClearConfirmTimer = setTimeout(() => {
+                    deckClearArmed = false;
+                    if (btn) {
+                        btn.innerText = 'Vaciar';
+                        btn.style.borderColor = '';
+                        btn.style.color = '';
+                    }
+                }, 2800);
+                return;
+            }
+            deckClearArmed = false;
+            if (deckClearConfirmTimer) clearTimeout(deckClearConfirmTimer);
+            if (btn) {
+                btn.innerText = 'Vaciar';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }
+            deckState.items = [];
+            saveDeckState();
+            renderDeckDrawer();
+            showDeckToast('Lista de presentación vaciada');
+        }
+
+        function moveDeckItem(index, delta) {
+            const target = index + delta;
+            if (index < 0 || index >= deckState.items.length || target < 0 || target >= deckState.items.length) return;
+            const moved = deckState.items.splice(index, 1)[0];
+            deckState.items.splice(target, 0, moved);
+            saveDeckState();
+            renderDeckDrawer();
+        }
+
+        function removeDeckItem(index) {
+            if (index < 0 || index >= deckState.items.length) return;
+            deckState.items.splice(index, 1);
+            saveDeckState();
+            renderDeckDrawer();
+        }
+
+        function updateDeckItemField(index, field, value) {
+            if (!deckState.items[index]) return;
+            deckState.items[index][field] = value;
+            saveDeckState();
+        }
+
+        function renderDeckDrawer() {
+            const chkCover = document.getElementById('chk-deck-cover-enabled');
+            const inpTitle = document.getElementById('inp-deck-cover-title');
+            const inpSub = document.getElementById('inp-deck-cover-subtitle');
+            const covFields = document.getElementById('deck-cover-fields');
+            const chkGrp = document.getElementById('chk-deck-group-kpis');
+
+            if (chkCover) chkCover.checked = deckState.cover.enabled !== false;
+            if (inpTitle) inpTitle.value = deckState.cover.title || '';
+            if (inpSub) inpSub.value = deckState.cover.subtitle || '';
+            if (covFields) covFields.style.display = deckState.cover.enabled !== false ? 'flex' : 'none';
+            if (chkGrp) chkGrp.checked = deckState.groupLooseKpis !== false;
+
+            updateDeckLiveCounter();
+
+            const listEl = document.getElementById('deck-items-list');
+            const btnPrev = document.getElementById('btn-deck-preview');
+            const btnExp = document.getElementById('btn-deck-export-pdf');
+            const hasSlides = (deckState.items.length > 0) || (deckState.cover && deckState.cover.enabled);
+            if (btnPrev) btnPrev.disabled = !hasSlides;
+            if (btnExp) btnExp.disabled = !hasSlides;
+            if (!listEl) return;
+
+            listEl.innerHTML = '';
+
+            if (deckState.items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="deck-cfg-box" style="text-align:center;padding:26px 16px;">
+                        <div style="font-size:24px;color:#e20039;font-weight:800;margin-bottom:6px;">+</div>
+                        <div style="font-size:12.5px;font-weight:700;" class="txt-primary">Todavía no hay elementos capturados</div>
+                        <p style="font-size:11px;line-height:1.45;margin-top:6px;" class="txt-muted">
+                            Usá el botón <strong>+</strong> en cualquier tarjeta KPI, gráfico o tabla del tablero (o <strong>+ Agregar panel KPI a presentación</strong>) para congelar instantáneas con los filtros y períodos activos.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const typeBadgeMap = {
+                kpi_card: { lbl: 'Tarjeta KPI', col: '#059669' },
+                kpi_panel: { lbl: 'Panel KPI', col: '#2563eb' },
+                chart: { lbl: 'Gráfico 2×', col: '#e20039' },
+                table: { lbl: 'Tabla', col: '#7c3aed' }
+            };
+
+            deckState.items.forEach((it, idx) => {
+                const card = document.createElement('div');
+                card.className = 'deck-item-card';
+                card.setAttribute('data-deck-idx', String(idx));
+
+                const tb = typeBadgeMap[it.type] || { lbl: 'Elemento', col: '#475569' };
+                let subMeta = '';
+                if (it.type === 'kpi_panel') {
+                    const n = (it.kpis || []).length;
+                    const pg = Math.ceil(n / 4);
+                    subMeta = `${n} KPIs → ${pg} ${pg === 1 ? 'slide' : 'slides'}`;
+                } else if (it.type === 'table') {
+                    const pg = paginateTableItem(it, false).length;
+                    subMeta = `${(it.rows || []).length} filas → ${pg} ${pg === 1 ? 'slide' : 'slides'}`;
+                }
+
+                card.innerHTML = `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <div class="deck-drag-handle" style="display:flex;align-items:center;gap:6px;cursor:grab;user-select:none;" title="Arrastrar para reordenar">
+                            <span style="font-size:13px;color:#94a3b8;letter-spacing:-1px;">⋮⋮</span>
+                            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;background:#e20039;color:#fff;">#${idx + 1}</span>
+                            <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${tb.col}18;color:${tb.col};">${tb.lbl}</span>
+                            ${subMeta ? `<span style="font-size:10px;" class="txt-muted">${escapeDeckHtml(subMeta)}</span>` : ''}
+                        </div>
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            <button type="button" class="deck-icon-btn deck-act-up" ${idx === 0 ? 'disabled' : ''} title="Subir (↑)">↑</button>
+                            <button type="button" class="deck-icon-btn deck-act-down" ${idx === deckState.items.length - 1 ? 'disabled' : ''} title="Bajar (↓)">↓</button>
+                            <button type="button" class="deck-icon-btn deck-act-del" title="Quitar de la presentación">✕</button>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        ${buildDrawerThumbnailHtml(it)}
+                        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
+                            <input type="text" class="deck-field-input deck-inp-item-title" value="${escapeDeckHtml(it.title || '')}" placeholder="Título de la diapositiva">
+                            <textarea rows="2" class="deck-field-textarea deck-inp-item-note" placeholder="Nota o conclusión ejecutiva opcional...">${escapeDeckHtml(it.note || '')}</textarea>
+                        </div>
+                    </div>
+                `;
+
+                const upBtn = card.querySelector ? card.querySelector('.deck-act-up') : null;
+                const dnBtn = card.querySelector ? card.querySelector('.deck-act-down') : null;
+                const delBtn = card.querySelector ? card.querySelector('.deck-act-del') : null;
+                const titleInp = card.querySelector ? card.querySelector('.deck-inp-item-title') : null;
+                const noteInp = card.querySelector ? card.querySelector('.deck-inp-item-note') : null;
+                const dragHandle = card.querySelector ? card.querySelector('.deck-drag-handle') : null;
+
+                if (upBtn) upBtn.onclick = () => moveDeckItem(idx, -1);
+                if (dnBtn) dnBtn.onclick = () => moveDeckItem(idx, 1);
+                if (delBtn) delBtn.onclick = () => removeDeckItem(idx);
+                if (titleInp) titleInp.oninput = (e) => updateDeckItemField(idx, 'title', e.target.value);
+                if (noteInp) noteInp.oninput = (e) => updateDeckItemField(idx, 'note', e.target.value);
+
+                // Enable HTML5 Drag & Drop cleanly without blocking text selection inside inputs
+                if (dragHandle && card.addEventListener) {
+                    dragHandle.addEventListener('mousedown', () => { card.draggable = true; });
+                    dragHandle.addEventListener('mouseup', () => { card.draggable = false; });
+                }
+                if (card.addEventListener) {
+                    card.addEventListener('dragstart', (e) => {
+                        deckDragSrcIndex = idx;
+                        card.classList.add('dragging');
+                        if (e.dataTransfer) {
+                            e.dataTransfer.effectAllowed = 'move';
+                            try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+                        }
+                    });
+                    card.addEventListener('dragend', () => {
+                        card.draggable = false;
+                        card.classList.remove('dragging');
+                        deckDragSrcIndex = null;
+                        document.querySelectorAll('#deck-items-list .deck-item-card').forEach(c => c.classList.remove('drag-over'));
+                    });
+                    card.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        if (deckDragSrcIndex !== null && deckDragSrcIndex !== idx) {
+                            card.classList.add('drag-over');
+                        }
+                    });
+                    card.addEventListener('dragleave', () => {
+                        card.classList.remove('drag-over');
+                    });
+                    card.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        card.classList.remove('drag-over');
+                        const fromIdx = deckDragSrcIndex;
+                        if (fromIdx === null || fromIdx === idx) return;
+                        const moved = deckState.items.splice(fromIdx, 1)[0];
+                        deckState.items.splice(idx, 0, moved);
+                        deckDragSrcIndex = null;
+                        saveDeckState();
+                        renderDeckDrawer();
+                    });
+                }
+
+                listEl.appendChild(card);
+            });
+        }
+
+        // --------------------------------------------------------------------
+        // FULLSCREEN INTERACTIVE 16:9 PREVIEW & NATIVE VECTOR PDF EXPORT
+        // --------------------------------------------------------------------
+        function scaleDeckPreviewStage() {
+            const vp = document.getElementById('deck-preview-viewport');
+            const scaler = document.getElementById('deck-preview-scaler');
+            if (!vp || !scaler || !vp.getBoundingClientRect) return;
+            const rect = vp.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            const availW = Math.max(200, rect.width - 48);
+            const availH = Math.max(120, rect.height - 32);
+            const scale = Math.min(availW / 1122, availH / 631, 1.45);
+            scaler.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+
+        function renderDeckPreviewSlide() {
+            const scaler = document.getElementById('deck-preview-scaler');
+            const counter = document.getElementById('deck-preview-counter');
+            const prevBtn = document.getElementById('btn-deck-prev-slide');
+            const nextBtn = document.getElementById('btn-deck-next-slide');
+            const dotsEl = document.getElementById('deck-preview-dots');
+            if (!scaler) return;
+
+            const total = deckPreviewSlides.length;
+            if (total === 0) {
+                closeDeckPreview();
+                return;
+            }
+            deckPreviewIndex = Math.max(0, Math.min(total - 1, deckPreviewIndex));
+            const cur = deckPreviewSlides[deckPreviewIndex];
+
+            scaler.innerHTML = renderSingleSlideHtml(cur, 'prev');
+            if (counter) counter.innerText = `Diapositiva ${deckPreviewIndex + 1} / ${total}`;
+            if (prevBtn) prevBtn.disabled = deckPreviewIndex <= 0;
+            if (nextBtn) nextBtn.disabled = deckPreviewIndex >= total - 1;
+
+            if (dotsEl) {
+                dotsEl.innerHTML = '';
+                deckPreviewSlides.forEach((s, idx) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'deck-page-dot' + (idx === deckPreviewIndex ? ' active' : '');
+                    b.innerText = String(idx + 1);
+                    b.title = s.kind === 'cover' ? '1. Portada' : `${idx + 1}. ${s.title}`;
+                    b.onclick = () => {
+                        deckPreviewIndex = idx;
+                        renderDeckPreviewSlide();
+                    };
+                    dotsEl.appendChild(b);
+                });
+            }
+            scaleDeckPreviewStage();
+        }
+
+        function openDeckPreview(startIdx = 0) {
+            deckPreviewSlides = buildPaginatedSlides(true);
+            if (deckPreviewSlides.length === 0) {
+                showDeckToast('Agregá al menos un elemento o activá la portada para previsualizar.');
+                return;
+            }
+            deckPreviewIndex = startIdx || 0;
+            const modal = document.getElementById('deck-preview-modal');
+            if (modal) modal.classList.add('open');
+            renderDeckPreviewSlide();
+            requestAnimationFrame(() => scaleDeckPreviewStage());
+        }
+
+        function closeDeckPreview() {
+            const modal = document.getElementById('deck-preview-modal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function stepDeckPreview(delta) {
+            if (!deckPreviewSlides || deckPreviewSlides.length === 0) return;
+            const next = deckPreviewIndex + delta;
+            if (next < 0 || next >= deckPreviewSlides.length) return;
+            deckPreviewIndex = next;
+            renderDeckPreviewSlide();
+        }
+
+        async function exportDeckToPDF() {
+            const slides = buildPaginatedSlides(true);
+            if (slides.length === 0) {
+                showDeckToast('Agregá al menos un elemento o activá la portada antes de exportar.');
+                return;
+            }
+            const printRoot = document.getElementById('deck-print-root');
+            if (!printRoot) return;
+
+            const prevTitle = document.title;
+            const cleanDeckTitle = ((deckState.cover && deckState.cover.title) || 'Presentacion Ejecutiva SSN')
+                .replace(/[\\/:*?"<>|•]+/g, '-')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            document.title = cleanDeckTitle || prevTitle;
+            document.body.classList.add('printing-deck');
+            printRoot.innerHTML = slides.map(s => renderSingleSlideHtml(s, 'prt')).join('');
+
+            // Force synchronous layout flush & decode any pending 2x PNG chart images
+            void printRoot.offsetHeight;
+            const imgs = printRoot.querySelectorAll ? Array.from(printRoot.querySelectorAll('img')) : [];
+            const pendingImgs = imgs.filter(img => !img.complete);
+            if (pendingImgs.length > 0) {
+                await Promise.race([
+                    Promise.all(pendingImgs.map(img => {
+                        if (img.decode) return img.decode().catch(() => {});
+                        return new Promise(res => { img.onload = res; img.onerror = res; });
+                    })),
+                    new Promise(res => setTimeout(res, 300))
+                ]);
+            }
+
+            const cleanupAfterPrint = () => {
+                document.body.classList.remove('printing-deck');
+                document.title = prevTitle;
+                printRoot.innerHTML = '';
+                if (window.removeEventListener) window.removeEventListener('afterprint', cleanupAfterPrint);
+            };
+            if (window.addEventListener) window.addEventListener('afterprint', cleanupAfterPrint);
+
+            if (typeof window.print === 'function') window.print();
+            setTimeout(() => {
+                if (document.body.classList.contains('printing-deck')) cleanupAfterPrint();
+            }, 1500);
+        }
+
+        if (window.addEventListener) {
+            window.addEventListener('resize', () => {
+                if (document.getElementById('deck-preview-modal')?.classList.contains('open')) {
+                    scaleDeckPreviewStage();
+                }
+            });
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+                const inInput = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT');
+                const previewOpen = document.getElementById('deck-preview-modal')?.classList.contains('open');
+                const drawerOpen = document.getElementById('deck-drawer')?.classList.contains('open');
+
+                if (previewOpen) {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeDeckPreview();
+                    } else if (!inInput && (e.key === 'ArrowRight' || e.key === 'PageDown')) {
+                        e.preventDefault();
+                        stepDeckPreview(1);
+                    } else if (!inInput && (e.key === 'ArrowLeft' || e.key === 'PageUp')) {
+                        e.preventDefault();
+                        stepDeckPreview(-1);
+                    }
+                } else if (drawerOpen && e.key === 'Escape' && !inInput) {
+                    e.preventDefault();
+                    closeDeckDrawer();
+                }
+            });
+        }
+
         // Initialize application
 
         window.addEventListener('DOMContentLoaded', () => {
 
             initTheme();
+            loadDeckState();
 
             if (window.INSURANCE_DATA_V2) {
 
@@ -9444,7 +12087,10 @@
                 // Switch to saved tab with layout readiness
 
                 switchTab(savedTab);
+                initDeckCaptureControls();
 
+            } else {
+                initDeckCaptureControls();
             }
 
         });
