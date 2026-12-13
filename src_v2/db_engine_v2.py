@@ -118,8 +118,31 @@ def _classify_entities(df):
 def load_period_data(period, force_reload=False):
     os.makedirs(CACHE_DIR, exist_ok=True)
     parquet_path = os.path.join(CACHE_DIR, f"{period}.parquet")
-    
+    meta_path = os.path.join(CACHE_DIR, f"{period}.meta.json")
+    mdb_path = os.path.join(BASES_DIR, f"{period}.mdb")
+
+    mdb_exists = os.path.exists(mdb_path)
+    mdb_size = os.path.getsize(mdb_path) if mdb_exists else None
+    mdb_mtime = int(os.path.getmtime(mdb_path)) if mdb_exists else None
+
+    cache_valid = False
     if not force_reload and os.path.exists(parquet_path):
+        if not mdb_exists:
+            cache_valid = True
+        elif os.path.exists(meta_path):
+            try:
+                import json
+                meta = json.load(open(meta_path, "r", encoding="utf-8"))
+                if meta.get("mdb_size") == mdb_size and meta.get("mdb_mtime") == mdb_mtime:
+                    cache_valid = True
+            except Exception:
+                cache_valid = False
+        else:
+            # Legacy parquet without meta: valid only if parquet is newer than mdb
+            if int(os.path.getmtime(parquet_path)) >= mdb_mtime:
+                cache_valid = True
+
+    if cache_valid:
         try:
             with open(parquet_path, "rb") as f:
                 buf = io.BytesIO(f.read())
@@ -131,12 +154,18 @@ def load_period_data(period, force_reload=False):
                 df_cached.to_parquet(out_buf, index=False)
                 with open(parquet_path, "wb") as wf:
                     wf.write(out_buf.getvalue())
+            if mdb_exists and not os.path.exists(meta_path):
+                try:
+                    import json
+                    with open(meta_path, "w", encoding="utf-8") as mf:
+                        json.dump({"mdb_size": mdb_size, "mdb_mtime": mdb_mtime}, mf)
+                except Exception:
+                    pass
             return df_cached
         except Exception as e:
             print(f"Error reading cache {parquet_path}: {e}")
 
-    mdb_path = os.path.join(BASES_DIR, f"{period}.mdb")
-    if not os.path.exists(mdb_path):
+    if not mdb_exists:
         raise FileNotFoundError(f"Database not found: {mdb_path}")
 
     conn_str = get_connection_string(mdb_path)
@@ -163,10 +192,13 @@ def load_period_data(period, force_reload=False):
     df['tipo_entidad'] = _classify_entities(df)
 
     try:
+        import json
         buf = io.BytesIO()
         df.to_parquet(buf, index=False)
         with open(parquet_path, "wb") as f:
             f.write(buf.getvalue())
+        with open(meta_path, "w", encoding="utf-8") as mf:
+            json.dump({"mdb_size": mdb_size, "mdb_mtime": mdb_mtime}, mf)
     except Exception as e:
         print(f"Failed to cache parquet {parquet_path}: {e}")
 

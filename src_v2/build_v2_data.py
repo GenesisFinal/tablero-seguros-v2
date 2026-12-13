@@ -928,22 +928,12 @@ def process_single_period(period_code):
 
 _ASEGURADOS_CACHE = None
 
-def _load_retiro_asegurados_cache():
-    global _ASEGURADOS_CACHE
-    if _ASEGURADOS_CACHE is not None:
-        return _ASEGURADOS_CACHE
-
-    cache_file = os.path.join(BASE_DIR, ".cache", "retiro_asegurados_by_period.json")
-    os.makedirs(os.path.dirname(cache_file), exist_ok=True)
-    cached = {}
-    if os.path.exists(cache_file):
-        try:
-            with open(cache_file, "r", encoding="utf-8") as f:
-                cached = json.load(f)
-        except Exception:
-            cached = {}
-
-    import io, re, zipfile, requests, urllib3
+def discover_ssn_retiro_asegurados_urls():
+    """
+    Auto-descubre todos los boletines trimestrales de Reserva Matemática / Asegurados de Retiro
+    publicados por la SSN en su planilla oficial vinculada a argentina.gob.ar (sin URLs fijas por año).
+    """
+    import csv, io, requests, urllib3
     urllib3.disable_warnings()
 
     period_urls = {
@@ -958,9 +948,86 @@ def _load_retiro_asegurados_cache():
         "2026-3": ("Septiembre 2026", "https://www.argentina.gob.ar/sites/default/files/ssn_202609_reserva_matematica.xlsx"),
     }
 
+    mes_to_q = {
+        "marzo": ("1", "Marzo"),
+        "junio": ("2", "Junio"),
+        "septiembre": ("3", "Septiembre"),
+        "setiembre": ("3", "Septiembre"),
+        "diciembre": ("4", "Diciembre"),
+    }
+    try:
+        sid = "1E4ZfDP0F1GWQaTMisJITlbN-P5-YNg5yalLkWskDEG0"
+        csv_url = f"https://docs.google.com/spreadsheets/d/{sid}/gviz/tq?tqx=out:csv&sheet=Hoja%201"
+        r = requests.get(csv_url, timeout=15)
+        if r.status_code == 200:
+            rows = list(csv.reader(io.StringIO(r.text)))
+            for row in rows[1:]:
+                if len(row) < 5:
+                    continue
+                yr_s = str(row[0] or "").strip()
+                mes_s = str(row[1] or "").strip().lower()
+                bd_path = str(row[4] or "").strip()
+                if not (yr_s.isdigit() and len(yr_s) == 4 and mes_s in mes_to_q and bd_path):
+                    continue
+                if int(yr_s) < 2024:
+                    continue
+                q_num, mes_cap = mes_to_q[mes_s]
+                p_key = f"{yr_s}-{q_num}"
+                full_url = bd_path if bd_path.startswith("http") else f"https://www.argentina.gob.ar{bd_path if bd_path.startswith('/') else '/' + bd_path}"
+                period_urls[p_key] = (f"{mes_cap} {yr_s}", full_url)
+    except Exception as e:
+        print(f"[SSN Retiro Auto-Discovery] Usando catálogo base ({e})")
+
+    return dict(sorted(period_urls.items()))
+
+
+def _load_retiro_asegurados_cache(force_refresh=False):
+    global _ASEGURADOS_CACHE
+    if _ASEGURADOS_CACHE is not None and not force_refresh:
+        return _ASEGURADOS_CACHE
+
+    cache_file = os.path.join(BASE_DIR, ".cache", "retiro_asegurados_by_period.json")
+    os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+    cached = {}
+    if os.path.exists(cache_file):
+        try:
+            with open(cache_file, "r", encoding="utf-8") as f:
+                cached = json.load(f)
+        except Exception:
+            cached = {}
+
+    # Seed from existing dataset_v2.json when running in fresh cloud CI without .cache/
+    if not cached and os.path.exists(JSON_OUTPUT):
+        try:
+            with open(JSON_OUTPUT, "r", encoding="utf-8") as f:
+                old_master = json.load(f)
+            for p_k, p_obj in (old_master.get("periods_data") or {}).items():
+                rd = (p_obj or {}).get("retiro_details") or {}
+                if rd.get("asegurados") and rd.get("asegurados_periodo"):
+                    # Only cache under p_k if the label matches p_k's exact month/year
+                    yr_k, q_k = p_k.split("-")
+                    exp_month = {"1": "Marzo", "2": "Junio", "3": "Septiembre", "4": "Diciembre"}.get(q_k, "")
+                    if rd.get("asegurados_periodo") == f"{exp_month} {yr_k}":
+                        cached[p_k] = {
+                            "periodo": rd["asegurados_periodo"],
+                            "asegurados": rd["asegurados"],
+                            "asegurados_total_row": rd.get("asegurados_total_row", {})
+                        }
+        except Exception:
+            pass
+
+    import io, re, zipfile, requests, urllib3
+    urllib3.disable_warnings()
+
+    period_urls = discover_ssn_retiro_asegurados_urls()
+
     updated = False
     for p_key, (p_lbl, url) in period_urls.items():
-        if p_key in cached and cached[p_key].get("asegurados"):
+        if (
+            p_key in cached
+            and cached[p_key].get("asegurados")
+            and (cached[p_key].get("asegurados_total_row") or {}).get("ahorro_total", 0) > 0
+        ):
             continue
         try:
             r = requests.get(url, verify=False, timeout=20)
@@ -992,8 +1059,22 @@ def _load_retiro_asegurados_cache():
                     results[ent_c] = {'entidad': ent_c, 'ahorro_indiv': 0, 'ahorro_colec': 0, 'renta_indiv': 0, 'renta_colec': 0, 'rvp': 0, 'art': 0}
                 return ent_c
 
+            norm_sheets = {" ".join(str(k).split()).lower(): v for k, v in xls.items()}
+
+            def find_sheet(prefixes):
+                if isinstance(prefixes, str):
+                    prefixes = [prefixes]
+                for pref in prefixes:
+                    p_norm = " ".join(pref.split()).lower()
+                    if p_norm in norm_sheets:
+                        return norm_sheets[p_norm]
+                    for k_norm, df_cand in norm_sheets.items():
+                        if k_norm.startswith(p_norm):
+                            return df_cand
+                return None
+
             def parse_stacked(sheet_name, k_ind, k_col):
-                df_s = xls.get(sheet_name)
+                df_s = find_sheet(sheet_name)
                 if df_s is None:
                     return
                 ent_col, val_col = get_cols(df_s)
@@ -1015,11 +1096,7 @@ def _load_retiro_asegurados_cache():
                         results[ent_c][k_col] = int(round(v)) if not pd.isna(v) else 0
 
             def parse_simple(sheet_names, k_val):
-                df_s = None
-                for sn in sheet_names:
-                    if sn in xls:
-                        df_s = xls[sn]
-                        break
+                df_s = find_sheet(sheet_names)
                 if df_s is None:
                     return
                 ent_col, val_col = get_cols(df_s)
@@ -1034,10 +1111,10 @@ def _load_retiro_asegurados_cache():
                     v = pd.to_numeric(df_s.iloc[idx, val_col], errors='coerce')
                     results[ent_c][k_val] = int(round(v)) if not pd.isna(v) else 0
 
-            parse_stacked('3 Aseg.  Indiv y  Colec', 'ahorro_indiv', 'ahorro_colec')
-            parse_stacked('4 Rentistas Indiv y Colec', 'renta_indiv', 'renta_colec')
-            parse_simple(['5 Rentistas Previsional'], 'rvp')
-            parse_simple(['6 Rentistas ART ', '6 Rentistas ART'], 'art')
+            parse_stacked(['3 Aseg. Indiv y Colec', '3 Aseg.'], 'ahorro_indiv', 'ahorro_colec')
+            parse_stacked(['4 Rentistas Indiv y Colec', '4 Rentistas'], 'renta_indiv', 'renta_colec')
+            parse_simple(['5 Rentistas Previsional', '5 Rentistas Prev'], 'rvp')
+            parse_simple(['6 Rentistas ART'], 'art')
 
             aseg_list = []
             for ent_c, d in results.items():
@@ -1247,10 +1324,65 @@ def compute_retiro_details_for_df(df_raw, df_summary, period_code):
         "asegurados_periodo": aseg_entry.get("periodo", "Junio 2026") if aseg_entry else "Junio 2026"
     }
 
-def build_all_v2_datasets():
+def _sync_static_html_period_labels(periods):
+    """Mantiene sincronizadas las etiquetas estáticas de períodos en tablero_v2.html e index.html."""
+    if not periods:
+        return
+    import re, shutil
+    first_p, last_p = periods[0], periods[-1]
+    last_yr = last_p.split("-")[0]
+    tablero_path = os.path.join(BASE_DIR, "tablero_v2.html")
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if not os.path.exists(tablero_path):
+        return
+    try:
+        html = open(tablero_path, "r", encoding="utf-8").read()
+        new_html = re.sub(
+            r'(<p[^>]*id="footer-meta"[^>]*>)Dataset:\s*\d+\s*Bases Access MDB\s*\([^)]+\)',
+            rf'\1Dataset: {len(periods)} Bases Access MDB ({first_p} a {last_p})',
+            html
+        )
+        new_html = re.sub(
+            r'Bases SSN 2021-\d{4}',
+            f'Bases SSN 2021-{last_yr}',
+            new_html
+        )
+        if new_html != html:
+            with open(tablero_path, "w", encoding="utf-8") as wf:
+                wf.write(new_html)
+            shutil.copyfile(tablero_path, index_path)
+    except Exception as e:
+        print(f"[HTML Sync] Aviso: {e}")
+
+
+def build_all_v2_datasets(changed_periods=None, force_full=False):
     start_time = time.time()
     os.makedirs(DATA_V2_DIR, exist_ok=True)
-    periods = get_all_periods()
+    local_mdb_periods = set(get_all_periods())
+
+    existing_periods_data = {}
+    existing_supp = {}
+    if not force_full and os.path.exists(JSON_OUTPUT):
+        try:
+            with open(JSON_OUTPUT, "r", encoding="utf-8") as f:
+                old_master = json.load(f)
+            existing_periods_data = old_master.get("periods_data") or {}
+            existing_supp = old_master.get("supplementary_data") or {}
+        except Exception as e:
+            print(f"[Aviso] No se pudo leer {JSON_OUTPUT} previo, recompilando completo ({e})")
+
+    periods = sorted(local_mdb_periods | set(existing_periods_data.keys()))
+    aseg_cache = _load_retiro_asegurados_cache(force_refresh=True)
+
+    if changed_periods is not None:
+        reprocess_set = set(changed_periods)
+    elif force_full or not existing_periods_data:
+        reprocess_set = set(local_mdb_periods)
+    else:
+        # Por defecto: procesar cualquier MDB local que no esté en dataset_v2.json
+        # o si changed_periods no fue restringido y estamos en modo local completo, procesar todos los MDB locales
+        reprocess_set = set(local_mdb_periods)
+
     print(f"=== INICIANDO PROCESAMIENTO MULTI-PERÍODO ({len(periods)} trimestres) ===")
 
     periods_data = {}
@@ -1278,7 +1410,24 @@ def build_all_v2_datasets():
         quarterly_time_series["groups"][gdef['id']] = []
 
     for p in periods:
-        p_res = process_single_period(p)
+        if p in local_mdb_periods and (p in reprocess_set or p not in existing_periods_data):
+            p_res = process_single_period(p)
+        elif p in existing_periods_data:
+            p_res = existing_periods_data[p]
+            # Actualizar asegurados de retiro si la SSN publicó el boletín exacto del período p
+            if aseg_cache and "retiro_details" in p_res:
+                aseg_entry = aseg_cache.get(p)
+                if not aseg_entry:
+                    avail_k = sorted(aseg_cache.keys())
+                    prior_k = [k for k in avail_k if k <= p]
+                    aseg_entry = aseg_cache[prior_k[-1] if prior_k else avail_k[0]]
+                if aseg_entry and p_res["retiro_details"].get("asegurados_periodo") != aseg_entry.get("periodo"):
+                    p_res["retiro_details"]["asegurados"] = aseg_entry.get("asegurados", [])
+                    p_res["retiro_details"]["asegurados_total_row"] = aseg_entry.get("asegurados_total_row", {})
+                    p_res["retiro_details"]["asegurados_periodo"] = aseg_entry.get("periodo", "Junio 2026")
+        else:
+            p_res = process_single_period(p)
+
         periods_data[p] = p_res
 
         # Append to historical quarterly time series
@@ -1382,6 +1531,8 @@ def build_all_v2_datasets():
                 supplementary_data["monthly_flash_series"] = old_d.get("ssn_produccion_mensual", {})
         except Exception as e:
             print(f"Warning reading old supplementary data: {e}")
+    elif existing_supp.get("monthly_flash_series"):
+        supplementary_data["monthly_flash_series"] = existing_supp["monthly_flash_series"]
 
     latest_period = periods[-1] if periods else "2026-3"
     latest_ipc = PERIOD_IPC.get(latest_period, 12514.1508)
@@ -1537,6 +1688,8 @@ def build_all_v2_datasets():
         f.write("window.INSURANCE_DATA_V2 = ")
         json.dump(master_payload, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
+
+    _sync_static_html_period_labels(periods)
 
     elapsed = time.time() - start_time
     print(f"=== COMPILACIÓN EXITOSA EN {elapsed:.1f}s ===")

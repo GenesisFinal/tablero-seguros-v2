@@ -1,0 +1,118 @@
+{
+  "periods": {
+    "2021-2": {
+      "mdb_sha256": null,
+      "mdb_size": 96395264,
+      "updated_at": null
+    },
+    "2021-3": {
+      "mdb_sha256": null,
+      "mdb_size": 97374208,
+      "updated_at": null
+    },
+    "2021-4": {
+      "mdb_sha256": null,
+      "mdb_size": 103219200,
+      "updated_at": null
+    },
+    "2022-1": {
+      "mdb_sha256": null,
+      "mdb_size": 99422208,
+      "updated_at": null
+    },
+    "2022-2": {
+      "mdb_sha256": null,
+      "mdb_size": 101048320,
+      "updated_at": null
+    },
+    "2022-3": {
+      "mdb_sha256": null,
+      "mdb_size": 99917824,
+      "updated_at": null
+    },
+    "2022-4": {
+      "mdb_sha256": null,
+      "mdb_size": 102064128,
+      "updated_at": null
+    },
+    "2023-1": {
+      "mdb_sha256": null,
+      "mdb_size": 102604800,
+      "updated_at": null
+    },
+    "2023-2": {
+      "mdb_sha256": null,
+      "mdb_size": 101429248,
+      "updated_at": null
+    },
+    "2023-3": {
+      "mdb_sha256": null,
+      "mdb_size": 99577856,
+      "updated_at": null
+    },
+    "2023-4": {
+      "mdb_sha256": null,
+      "mdb_size": 101711872,
+      "updated_at": null
+    },
+    "2024-1": {
+      "mdb_sha256": null,
+      "mdb_size": 101462016,
+      "updated_at": null
+    },
+    "2024-2": {
+      "mdb_sha256": null,
+      "mdb_size": 101937152,
+      "updated_at": null
+    },
+    "2024-3": {
+      "mdb_sha256": null,
+      "mdb_size": 99569664,
+      "updated_at": null
+    },
+    "2024-4": {
+      "mdb_sha256": null,
+      "mdb_size": 98349056,
+      "updated_at": null
+    },
+    "2025-1": {
+      "mdb_sha256": null,
+      "mdb_size": 100339712,
+      "updated_at": null
+    },
+    "2025-2": {
+      "mdb_sha256": null,
+      "mdb_size": 107331584,
+      "updated_at": null
+    },
+    "2025-3": {
+      "mdb_sha256": null,
+      "mdb_size": 100937728,
+      "updated_at": null
+    },
+    "2025-4": {
+      "mdb_sha256": null,
+      "mdb_size": 99364864,
+      "updated_at": null
+    },
+    "2026-1": {
+      "mdb_sha256": "3d759aaa64fa4f2af1a54a376ee128e7a5b9caf00261262083edb75b0b6a1d21",
+      "mdb_size": 99696640,
+      "zip_size": 9735392,
+      "updated_at": "2026-12-13T03:31:00Z"
+    },
+    "2026-2": {
+      "mdb_sha256": "7fc96b563faa419002d4bf112d1656892791624cd15277eae42d1126f1ce9862",
+      "mdb_size": 99889152,
+      "zip_size": 9765587,
+      "updated_at": "2026-12-13T03:30:59Z"
+    },
+    "2026-3": {
+      "mdb_sha256": "9353f86491dba03b96714480d575a1bfff6ee3466d6df7115cdecb63253b8090",
+      "mdb_size": 95657984,
+      "zip_size": 9321808,
+      "updated_at": "2026-12-13T03:30:57Z"
+    }
+  },
+  "updated_at": "2026-12-13T03:31:57Z"
+}

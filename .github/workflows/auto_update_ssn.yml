@@ -1,0 +1,48 @@
+name: Actualización Autónoma SINENSUP SSN (Tablero de Seguros v2)
+
+on:
+  schedule:
+    # Dos chequeos diarios automáticos: 11:30 y 18:30 hora Argentina (UTC-3)
+    - cron: '30 14,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ssn-sinensup-auto-update
+  cancel-in-progress: false
+
+jobs:
+  auto-update-ssn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar dependencias del compilador contable SSN
+        run: pip install -r requirements.txt
+
+      - name: Consultar SINENSUP SSN (nuevos trimestres + rectificaciones SHA-256 + boletín Retiro)
+        run: python3 actualizar_tablero_v2.py --auto --ci
+
+      - name: Publicar cambios automáticamente en GitHub Pages si hubo novedades SSN
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html tablero_v2.html data_v2/dataset_v2.js data_v2/dataset_v2.json data_v2/sinensup_hashes.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Actualización autónoma balances SSN SINENSUP ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+              git push origin HEAD:main
+            fi
+          else
+            echo "Sin novedades ni rectificaciones en SINENSUP SSN."
+          fi

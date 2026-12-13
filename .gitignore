@@ -3,14 +3,15 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Caches
+# Caches & raw MDB binaries (too large for Git; compiled data lives in data_v2/)
 .cache/
 .pytest_cache/
+Bases/
 
 # OS generated files
 desktop.ini
 .DS_Store
 Thumbs.db
 
-# Sensitive local tokens (used locally for deployment)
-# GitHub token.txt is kept locally for deploy script
+# Sensitive local tokens
+GitHub token.txt
