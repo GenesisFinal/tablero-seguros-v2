@@ -96,10 +96,10 @@
       "updated_at": null
     },
     "2026-1": {
-      "mdb_sha256": "3d759aaa64fa4f2af1a54a376ee128e7a5b9caf00261262083edb75b0b6a1d21",
-      "mdb_size": 99696640,
-      "zip_size": 9735392,
-      "updated_at": "2026-12-13T03:31:00Z"
+      "mdb_sha256": "33cb299d9f2dc1621a297dfe091fac9035e6a9936b2df10830c3593c07d481d9",
+      "mdb_size": 99721216,
+      "zip_size": 12648907,
+      "updated_at": "2026-12-31T01:52:46Z"
     },
     "2026-2": {
       "mdb_sha256": "def93cc49195710d4b4fa9529c772a4ad6fd081db4784888512de1e94dda281c",
@@ -114,5 +114,5 @@
       "updated_at": "2026-12-30T20:52:07Z"
     }
   },
-  "updated_at": "2026-12-30T20:52:46Z"
+  "updated_at": "2026-12-31T01:53:36Z"
 }
